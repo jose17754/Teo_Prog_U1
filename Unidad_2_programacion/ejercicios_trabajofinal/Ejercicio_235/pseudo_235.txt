@@ -1,0 +1,144 @@
+Algoritmo AdministracionTorneosDeportivos
+    Definir repetirProceso Como Caracter;
+    Definir cantParticipantes, i, j, tamGrupo Como Entero;
+    Definir puntaje, sumaParcial, promParcial Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor Como Real;
+    Definir totalIntentos, validos, rechazados Como Entero;
+    Definir rangoCategoria Como Entero;
+    Definir categoriaRegistro, observacionEspecial, clasificacionFinal Como Cadena;
+    tamGrupo = 30;
+    Repetir
+        // Se define los valores de cada variable
+        sumaGeneral = 0;
+        totalIntentos = 0;
+        validos = 0;
+        rechazados = 0;
+        mayorValor = -1;
+        menorValor = 501;
+        // Se presenta el inicio del sistema
+        Escribir "=== ADMINISTRACION DE TORNEOS DEPORTIVOS ===";
+        Escribir "Ingrese la cantidad de participantes a procesar: ";
+        Leer cantParticipantes;
+        Mientras cantParticipantes <= 0 Hacer
+            Escribir "Error: la cantidad de participantes debe ser mayor que 0. Intente nuevamente: ";
+            Leer cantParticipantes;
+        FinMientras;
+        // Ciclo Para externo: recorre cada participante (cada uno con un grupo de 30 registros)
+        Para i = 1 Hasta cantParticipantes Con Paso 1 Hacer
+            sumaParcial = 0;
+            Escribir "";
+            Escribir "--- Participante "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            // Ciclo Para interno (ciclo anidado): procesa los 30 registros del grupo
+            Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
+                Escribir "Participante "+i+" - Registro "+j+" (0 a 500 puntos): ";
+                Leer puntaje;
+                totalIntentos = totalIntentos + 1;
+
+                // Ciclo Mientras: valida que el dato esté entre 0 y 500
+                Mientras (puntaje < 0) O (puntaje > 500) Hacer
+                    rechazados = rechazados + 1;
+                    Escribir "Registro invalido. Debe estar entre 0 y 500. Ingrese nuevamente: ";
+                    Leer puntaje;
+                    totalIntentos = totalIntentos + 1;
+                FinMientras;
+                // Dato válido confirmado
+                validos = validos + 1;
+                sumaParcial = sumaParcial + puntaje;
+                sumaGeneral = sumaGeneral + puntaje;
+                // Condición simple: detectar puntaje perfecto
+                Si puntaje = 500 Entonces
+                    Escribir "  -> ¡Puntaje maximo alcanzado (500)!";
+                FinSi;
+                // Condición doble: aprobar o no aprobar el registro individual
+                Si puntaje >= 250 Entonces
+                    observacionEspecial = "Supera el umbral base";
+                SiNo
+                    observacionEspecial = "Por debajo del umbral base";
+                FinSi;
+                // Determinar clave numérica para estructura múltiple Segun
+                Si puntaje >= 400 Entonces
+                    rangoCategoria = 1;
+                SiNo
+                    Si puntaje >= 250 Entonces
+                        rangoCategoria = 2;
+                    SiNo
+                        Si puntaje >= 100 Entonces
+                            rangoCategoria = 3;
+                        SiNo
+                            rangoCategoria = 4;
+                        FinSi;
+                    FinSi;
+                FinSi;
+                // Condición múltiple swich
+                Segun rangoCategoria Hacer
+                    1:
+                        categoriaRegistro = "Elite";
+                        // Decisión anidada dentro de Elite
+                        Si puntaje >= 475 Entonces
+                            categoriaRegistro = "Elite Sobresaliente";
+                        SiNo
+                            categoriaRegistro = "Elite Estandar";
+                        FinSi;
+                    2:
+                        categoriaRegistro = "Avanzado";
+                    3:
+                        categoriaRegistro = "Intermedio";
+                    4:
+                        categoriaRegistro = "Inicial";
+                FinSegun;
+                // Actualizar mayor y menor valor válido
+                Si puntaje > mayorValor Entonces
+                    mayorValor = puntaje;
+                FinSi;
+
+                Si puntaje < menorValor Entonces
+                    menorValor = puntaje;
+                FinSi;
+                Escribir "  Clasificacion: "+categoriaRegistro+" | "+observacionEspecial;
+            FinPara;
+            // Cálculo  del promedio parcial del
+            promParcial = sumaParcial / tamGrupo;
+            Escribir ">> Promedio parcial del participante "+i+": "+promParcial;
+        FinPara;
+        // Cálculo de resultados, clasificación
+        Si validos > 0 Entonces
+            promGeneral = sumaGeneral / validos;
+            // Clasificación final
+            Si promGeneral >= 400 Entonces
+                Si (rechazados = 0) Entonces
+                    clasificacionFinal = "Desempeño de Excelencia sin Observaciones";
+                SiNo
+                    clasificacionFinal = "Desempeño de Excelencia con Registros Corregidos";
+                FinSi;
+            SiNo
+                Si promGeneral >= 250 Entonces
+                    clasificacionFinal = "Desempeño Competitivo Satisfactorio";
+                SiNo
+                    Si promGeneral >= 100 Entonces
+                        clasificacionFinal = "Desempeño en Desarrollo";
+                    SiNo
+                        clasificacionFinal = "Desempeño Bajo";
+                    FinSi;
+                FinSi;
+            FinSi;
+        SiNo
+            promGeneral = 0;
+            mayorValor = 0;
+            menorValor = 0;
+            clasificacionFinal = "Sin datos validos";
+        FinSi;
+        // Informe
+        Escribir "";
+        Escribir "------------------------------------------";
+        Escribir "           INFORME GENERAL FINAL          ";
+        Escribir "------------------------------------------";
+        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+        Escribir "Cantidad de registros validos:        "+validos;
+        Escribir "Cantidad de registros rechazados:      "+rechazados;
+        Escribir "Promedio general:                     "+promGeneral;
+        Escribir "Mayor valor registrado:               "+mayorValor;
+        Escribir "Menor valor registrado:               "+menorValor;
+        Escribir "Clasificacion final:                  "+clasificacionFinal;
+        Escribir "==========================================";
+        // Condición para volver a realizar otro torneo
+        Escribir

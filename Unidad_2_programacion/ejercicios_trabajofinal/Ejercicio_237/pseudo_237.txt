@@ -1,0 +1,129 @@
+Algoritmo ControlAsistenciaLaboral
+    Definir repetirProceso Como Caracter;
+    Definir cantTrabajadores, i, j, tamGrupo Como Entero;
+    Definir horasTrabajadas, sumaParcial, promParcial Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor Como Real;
+    Definir totalIntentos, validos, rechazados Como Entero;
+    Definir rangoCategoria Como Entero;
+    Definir categoriaAsistencia, observacionAsistencia, clasificacionFinal Como Cadena;
+    tamGrupo = 30;
+    Repetir
+        sumaGeneral = 0;
+        totalIntentos = 0;
+        validos = 0;
+        rechazados = 0;
+        mayorValor = -1;
+        menorValor = 241;
+        Escribir "=== CONTROL DE ASISTENCIA LABORAL ===";
+        Escribir "Ingrese la cantidad de trabajadores a procesar: ";
+        Leer cantTrabajadores;
+        Mientras cantTrabajadores <= 0 Hacer
+            Escribir "Error: la cantidad de trabajadores debe ser mayor que 0. Intente nuevamente: ";
+            Leer cantTrabajadores;
+        FinMientras;
+        Para i = 1 Hasta cantTrabajadores Con Paso 1 Hacer
+            sumaParcial = 0;
+            Escribir "";
+            Escribir "--- Trabajador "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
+                Escribir "Trabajador "+i+" - Registro "+j+" (0 a 240 horas): ";
+                Leer horasTrabajadas;
+                totalIntentos = totalIntentos + 1;
+                Mientras (horasTrabajadas < 0) O (horasTrabajadas > 240) Hacer
+                    rechazados = rechazados + 1;
+                    Escribir "Registro invalido. Debe estar entre 0 y 240 horas. Ingrese nuevamente: ";
+                    Leer horasTrabajadas;
+                    totalIntentos = totalIntentos + 1;
+                FinMientras;
+                validos = validos + 1;
+                sumaParcial = sumaParcial + horasTrabajadas;
+                sumaGeneral = sumaGeneral + horasTrabajadas;
+                Si horasTrabajadas = 240 Entonces
+                    Escribir "  -> Tope maximo de horas registrado (240)!";
+                FinSi;
+                Si horasTrabajadas >= 160 Entonces
+                    observacionAsistencia = "Cumple carga laboral base";
+                SiNo
+                    observacionAsistencia = "Por debajo de la carga laboral base";
+                FinSi;
+                Si horasTrabajadas >= 200 Entonces
+                    rangoCategoria = 1;
+                SiNo
+                    Si horasTrabajadas >= 160 Entonces
+                        rangoCategoria = 2;
+                    SiNo
+                        Si horasTrabajadas >= 80 Entonces
+                            rangoCategoria = 3;
+                        SiNo
+                            rangoCategoria = 4;
+                        FinSi;
+                    FinSi;
+                FinSi;
+                Segun rangoCategoria Hacer
+                    1:
+                        categoriaAsistencia = "Sobrecarga";
+                        Si horasTrabajadas >= 220 Entonces
+                            categoriaAsistencia = "Sobrecarga Alta";
+                        SiNo
+                            categoriaAsistencia = "Sobrecarga Moderada";
+                        FinSi;
+                    2:
+                        categoriaAsistencia = "Completa";
+                    3:
+                        categoriaAsistencia = "Parcial";
+                    4:
+                        categoriaAsistencia = "Baja";
+                FinSegun;
+                Si horasTrabajadas > mayorValor Entonces
+                    mayorValor = horasTrabajadas;
+                FinSi;
+                Si horasTrabajadas < menorValor Entonces
+                    menorValor = horasTrabajadas;
+                FinSi;
+                Escribir "  Clasificacion: "+categoriaAsistencia+" | "+observacionAsistencia;
+            FinPara;
+            promParcial = sumaParcial / tamGrupo;
+            Escribir ">> Promedio parcial del trabajador "+i+": "+promParcial;
+        FinPara;
+        Si validos > 0 Entonces
+            promGeneral = sumaGeneral / validos;
+            Si promGeneral >= 200 Entonces
+                Si (rechazados = 0) Entonces
+                    clasificacionFinal = "Asistencia Superior sin Observaciones";
+                SiNo
+                    clasificacionFinal = "Asistencia Superior con Registros Corregidos";
+                FinSi;
+            SiNo
+                Si promGeneral >= 160 Entonces
+                    clasificacionFinal = "Asistencia Completa Satisfactoria";
+                SiNo
+                    Si promGeneral >= 80 Entonces
+                        clasificacionFinal = "Asistencia Parcial en Seguimiento";
+                    SiNo
+                        clasificacionFinal = "Asistencia Critica Baja";
+                    FinSi;
+                FinSi;
+            FinSi;
+        SiNo
+            promGeneral = 0;
+            mayorValor = 0;
+            menorValor = 0;
+            clasificacionFinal = "Sin datos validos";
+        FinSi;
+        Escribir "";
+        Escribir "------------------------------------------";
+        Escribir "           INFORME GENERAL FINAL          ";
+        Escribir "------------------------------------------";
+        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+        Escribir "Cantidad de registros validos:        "+validos;
+        Escribir "Cantidad de registros rechazados:      "+rechazados;
+        Escribir "Promedio general:                     "+promGeneral;
+        Escribir "Mayor valor registrado:               "+mayorValor;
+        Escribir "Menor valor registrado:               "+menorValor;
+        Escribir "Clasificacion final:                  "+clasificacionFinal;
+        Escribir "==========================================";
+        Escribir "¿Desea procesar otro lote de asistencia? (S/N): ";
+        Leer repetirProceso;
+        repetirProceso = Mayusculas(repetirProceso);
+    Hasta Que repetirProceso != "S";
+FinAlgoritmo;

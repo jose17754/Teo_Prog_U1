@@ -1,0 +1,132 @@
+Algoritmo SistemaFacturacion
+    Definir repetirProceso Como Caracter;
+    Definir cantFacturas, i, j, tamGrupo Como Entero;
+    Definir importe, sumaParcial, promParcial Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor Como Real;
+    Definir impuesto, totalConImpuesto Como Real;
+    Definir totalIntentos, validos, rechazados Como Entero;
+    Definir rangoCategoria Como Entero;
+    Definir categoriaOperacion, observacionOperacion, clasificacionFinal Como Cadena;
+    tamGrupo = 30;
+    Repetir
+        sumaGeneral = 0;
+        totalIntentos = 0;
+        validos = 0;
+        rechazados = 0;
+        mayorValor = -1;
+        menorValor = 10001;
+        Escribir "=== SISTEMA DE FACTURACION ===";
+        Escribir "Ingrese la cantidad de facturas a procesar: ";
+        Leer cantFacturas;
+        Mientras cantFacturas <= 0 Hacer
+            Escribir "Error: la cantidad de facturas debe ser mayor que 0. Intente nuevamente: ";
+            Leer cantFacturas;
+        FinMientras;
+        Para i = 1 Hasta cantFacturas Con Paso 1 Hacer
+            sumaParcial = 0;
+            Escribir "";
+            Escribir "--- Factura "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
+                Escribir "Factura "+i+" - Registro "+j+" (1 a 10000 dolares): ";
+                Leer importe;
+                totalIntentos = totalIntentos + 1;
+                Mientras (importe < 1) O (importe > 10000) Hacer
+                    rechazados = rechazados + 1;
+                    Escribir "Registro invalido. Debe estar entre 1 y 10000 dolares. Ingrese nuevamente: ";
+                    Leer importe;
+                    totalIntentos = totalIntentos + 1;
+                FinMientras;
+                validos = validos + 1;
+                sumaParcial = sumaParcial + importe;
+                sumaGeneral = sumaGeneral + importe;
+                impuesto = importe * 0.15;
+                totalConImpuesto = importe + impuesto;
+                Si importe = 10000 Entonces
+                    Escribir "  -> Importe maximo de factura alcanzado (10000)!";
+                FinSi;
+                Si importe >= 1000 Entonces
+                    observacionOperacion = "Importe alto (impuesto 15%: $"+impuesto+" | total: $"+totalConImpuesto+")";
+                SiNo
+                    observacionOperacion = "Importe estandar (impuesto 15%: $"+impuesto+" | total: $"+totalConImpuesto+")";
+                FinSi;
+                Si importe >= 5000 Entonces
+                    rangoCategoria = 1;
+                SiNo
+                    Si importe >= 1000 Entonces
+                        rangoCategoria = 2;
+                    SiNo
+                        Si importe >= 250 Entonces
+                            rangoCategoria = 3;
+                        SiNo
+                            rangoCategoria = 4;
+                        FinSi;
+                    FinSi;
+                FinSi;
+                Segun rangoCategoria Hacer
+                    1:
+                        categoriaOperacion = "Mayor Cuantia";
+                        Si importe >= 8000 Entonces
+                            categoriaOperacion = "Mayor Cuantia Preferencial";
+                        SiNo
+                            categoriaOperacion = "Mayor Cuantia Regular";
+                        FinSi;
+                    2:
+                        categoriaOperacion = "Facturacion Alta";
+                    3:
+                        categoriaOperacion = "Facturacion Media";
+                    4:
+                        categoriaOperacion = "Facturacion Minima";
+                FinSegun;
+                Si importe > mayorValor Entonces
+                    mayorValor = importe;
+                FinSi;
+                Si importe < menorValor Entonces
+                    menorValor = importe;
+                FinSi;
+                Escribir "  Clasificacion: "+categoriaOperacion+" | "+observacionOperacion;
+            FinPara;
+            promParcial = sumaParcial / tamGrupo;
+            Escribir ">> Promedio parcial de la factura "+i+": "+promParcial;
+        FinPara;
+        Si validos > 0 Entonces
+            promGeneral = sumaGeneral / validos;
+            Si promGeneral >= 5000 Entonces
+                Si (rechazados = 0) Entonces
+                    clasificacionFinal = "Facturacion de Mayor Cuantia sin Observaciones";
+                SiNo
+                    clasificacionFinal = "Facturacion de Mayor Cuantia con Registros Corregidos";
+                FinSi;
+            SiNo
+                Si promGeneral >= 1000 Entonces
+                    clasificacionFinal = "Facturacion Alta Sostenida";
+                SiNo
+                    Si promGeneral >= 250 Entonces
+                        clasificacionFinal = "Facturacion Moderada";
+                    SiNo
+                        clasificacionFinal = "Facturacion Baja";
+                    FinSi;
+                FinSi;
+            FinSi;
+        SiNo
+            promGeneral = 0;
+            mayorValor = 0;
+            menorValor = 0;
+            clasificacionFinal = "Sin datos validos";
+        FinSi;
+        Escribir "";
+        Escribir "------------------------------------------";
+        Escribir "           INFORME GENERAL FINAL          ";
+        Escribir "------------------------------------------";
+        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+        Escribir "Cantidad de registros validos:        "+validos;
+        Escribir "Cantidad de registros rechazados:      "+rechazados;
+        Escribir "Promedio general:                     "+promGeneral;
+        Escribir "Mayor valor registrado:               "+mayorValor;
+        Escribir "Menor valor registrado:               "+menorValor;
+        Escribir "Clasificacion final:                  "+clasificacionFinal;
+        Escribir "==========================================";
+        Escribir "¿Desea procesar otro lote de facturacion? (S/N): ";
+        Leer repetirProceso;
+        repetirProceso = Mayusculas(repetirProceso);
+    Hasta Que repetirProceso != "S";
+FinAlgoritmo;

@@ -14,17 +14,22 @@ public class Calculadora {
             case 1:
                 resultado= a+b;
                 System.out.println("La suma de " + a + " + " + b + " es = " + resultado);
+                break;
             case 2:
                 resultado= a-b;
                 System.out.println("La resta de " + a + " - " + b + " es = " + resultado);
+                break;
             case 3:
                 resultado= a*b;
                 System.out.println("La multiplicacion de " + a + " * " + b + " es = " + resultado);
+                break;
             case 4:
                 resultado= a/b;
                 System.out.println("La division de " + a + " / " + b + " es = " + resultado);
+                break;
             default :
                 System.err.println("LA OPCION INGRESADA RESULTA INVALIDA");
+                break;
         }
         leedor.close();
     }

@@ -1,0 +1,129 @@
+Algoritmo SistemaDistribucionLogistica
+    Definir repetirProceso Como Caracter;
+    Definir cantRepartidores, i, j, tamGrupo Como Entero;
+    Definir entregasRealizadas, sumaParcial, promParcial Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor Como Real;
+    Definir totalIntentos, validos, rechazados Como Entero;
+    Definir rangoCategoria Como Entero;
+    Definir categoriaEntrega, observacionEntrega, clasificacionFinal Como Cadena;
+    tamGrupo = 30;
+    Repetir
+        sumaGeneral = 0;
+        totalIntentos = 0;
+        validos = 0;
+        rechazados = 0;
+        mayorValor = -1;
+        menorValor = 501;
+        Escribir "=== SISTEMA DE DISTRIBUCION LOGISTICA ===";
+        Escribir "Ingrese la cantidad de repartidores a procesar: ";
+        Leer cantRepartidores;
+        Mientras cantRepartidores <= 0 Hacer
+            Escribir "Error: la cantidad de repartidores debe ser mayor que 0. Intente nuevamente: ";
+            Leer cantRepartidores;
+        FinMientras;
+        Para i = 1 Hasta cantRepartidores Con Paso 1 Hacer
+            sumaParcial = 0;
+            Escribir "";
+            Escribir "--- Repartidor "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
+                Escribir "Repartidor "+i+" - Registro "+j+" (0 a 500 paquetes): ";
+                Leer entregasRealizadas;
+                totalIntentos = totalIntentos + 1;
+                Mientras (entregasRealizadas < 0) O (entregasRealizadas > 500) Hacer
+                    rechazados = rechazados + 1;
+                    Escribir "Registro invalido. Debe estar entre 0 y 500 paquetes. Ingrese nuevamente: ";
+                    Leer entregasRealizadas;
+                    totalIntentos = totalIntentos + 1;
+                FinMientras;
+                validos = validos + 1;
+                sumaParcial = sumaParcial + entregasRealizadas;
+                sumaGeneral = sumaGeneral + entregasRealizadas;
+                Si entregasRealizadas = 500 Entonces
+                    Escribir "  -> ¡Capacidad maxima de entregas alcanzada (500)!";
+                FinSi;
+                Si entregasRealizadas >= 250 Entonces
+                    observacionEntrega = "Cumple meta diaria de entregas";
+                SiNo
+                    observacionEntrega = "Por debajo de la meta diaria de entregas";
+                FinSi;
+                Si entregasRealizadas >= 400 Entonces
+                    rangoCategoria = 1;
+                SiNo
+                    Si entregasRealizadas >= 250 Entonces
+                        rangoCategoria = 2;
+                    SiNo
+                        Si entregasRealizadas >= 100 Entonces
+                            rangoCategoria = 3;
+                        SiNo
+                            rangoCategoria = 4;
+                        FinSi;
+                    FinSi;
+                FinSi;
+                Segun rangoCategoria Hacer
+                    1:
+                        categoriaEntrega = "Alto Rendimiento";
+                        Si entregasRealizadas >= 475 Entonces
+                            categoriaEntrega = "Alto Rendimiento Sobresaliente";
+                        SiNo
+                            categoriaEntrega = "Alto Rendimiento Estandar";
+                        FinSi;
+                    2:
+                        categoriaEntrega = "Cumplimiento Optimal";
+                    3:
+                        categoriaEntrega = "Cumplimiento Moderado";
+                    4:
+                        categoriaEntrega = "Cumplimiento Bajo";
+                FinSegun;
+                Si entregasRealizadas > mayorValor Entonces
+                    mayorValor = entregasRealizadas;
+                FinSi;
+                Si entregasRealizadas < menorValor Entonces
+                    menorValor = entregasRealizadas;
+                FinSi;
+                Escribir "  Clasificacion: "+categoriaEntrega+" | "+observacionEntrega;
+            FinPara;
+            promParcial = sumaParcial / tamGrupo;
+            Escribir ">> Promedio parcial del repartidor "+i+": "+promParcial;
+        FinPara;
+        Si validos > 0 Entonces
+            promGeneral = sumaGeneral / validos;
+            Si promGeneral >= 400 Entonces
+                Si (rechazados = 0) Entonces
+                    clasificacionFinal = "Cumplimiento Logistico Excelente sin Observaciones";
+                SiNo
+                    clasificacionFinal = "Cumplimiento Logistico Excelente con Registros Corregidos";
+                FinSi;
+            SiNo
+                Si promGeneral >= 250 Entonces
+                    clasificacionFinal = "Cumplimiento Logistico Satisfactorio";
+                SiNo
+                    Si promGeneral >= 100 Entonces
+                        clasificacionFinal = "Cumplimiento Logistico en Desarrollo";
+                    SiNo
+                        clasificacionFinal = "Cumplimiento Logistico Bajo";
+                    FinSi;
+                FinSi;
+            FinSi;
+        SiNo
+            promGeneral = 0;
+            mayorValor = 0;
+            menorValor = 0;
+            clasificacionFinal = "Sin datos validos";
+        FinSi;
+        Escribir "";
+        Escribir "------------------------------------------";
+        Escribir "           INFORME GENERAL FINAL          ";
+        Escribir "------------------------------------------";
+        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+        Escribir "Cantidad de registros validos:        "+validos;
+        Escribir "Cantidad de registros rechazados:      "+rechazados;
+        Escribir "Promedio general:                     "+promGeneral;
+        Escribir "Mayor valor registrado:               "+mayorValor;
+        Escribir "Menor valor registrado:               "+menorValor;
+        Escribir "Clasificacion final:                  "+clasificacionFinal;
+        Escribir "==========================================";
+        Escribir "¿Desea procesar otro lote de entregas? (S/N): ";
+        Leer repetirProceso;
+        repetirProceso = Mayusculas(repetirProceso);
+    Hasta Que repetirProceso != "S";
+FinAlgoritmo;

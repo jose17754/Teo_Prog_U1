@@ -1,0 +1,142 @@
+Algoritmo SistemaCalificacionesAcademicas
+    Definir repetirProceso Como Caracter;
+    Definir cantEstudiantes, i, j, tamGrupo Como Entero;
+    Definir promedioRegistro, sumaParcial, promParcial Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor, valorAnterior Como Real;
+    Definir totalIntentos, validos, rechazados, repetidosParcial, repetidosGeneral Como Entero;
+    Definir tieneAnterior, rangoCategoria Como Entero;
+    Definir categoriaCalificacion, observacionCalificacion, clasificacionFinal Como Cadena;
+    tamGrupo = 40;
+    Repetir
+        sumaGeneral = 0;
+        totalIntentos = 0;
+        validos = 0;
+        rechazados = 0;
+        repetidosGeneral = 0;
+        mayorValor = -1;
+        menorValor = 101;
+        Escribir "=== SISTEMA DE CALIFICACIONES ACADEMICAS ===";
+        Escribir "Ingrese la cantidad de estudiantes a procesar: ";
+        Leer cantEstudiantes;
+        Mientras cantEstudiantes <= 0 Hacer
+            Escribir "Error: la cantidad de estudiantes debe ser mayor que 0. Intente nuevamente: ";
+            Leer cantEstudiantes;
+        FinMientras;
+        Para i = 1 Hasta cantEstudiantes Con Paso 1 Hacer
+            sumaParcial = 0;
+            repetidosParcial = 0;
+            tieneAnterior = 0;
+            Escribir "";
+            Escribir "--- Estudiante "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
+                Escribir "Estudiante "+i+" - Registro "+j+" (0 a 100 puntos): ";
+                Leer promedioRegistro;
+                totalIntentos = totalIntentos + 1;
+                Mientras (promedioRegistro < 0) O (promedioRegistro > 100) Hacer
+                    rechazados = rechazados + 1;
+                    Escribir "Registro invalido. Debe estar entre 0 y 100 puntos. Ingrese nuevamente: ";
+                    Leer promedioRegistro;
+                    totalIntentos = totalIntentos + 1;
+                FinMientras;
+                validos = validos + 1;
+                sumaParcial = sumaParcial + promedioRegistro;
+                sumaGeneral = sumaGeneral + promedioRegistro;
+                Si tieneAnterior = 1 Entonces
+                    Si promedioRegistro = valorAnterior Entonces
+                        repetidosParcial = repetidosParcial + 1;
+                        repetidosGeneral = repetidosGeneral + 1;
+                        Escribir "  -> Valor repetido respecto al registro anterior ("+promedioRegistro+").";
+                    FinSi;
+                FinSi;
+                valorAnterior = promedioRegistro;
+                tieneAnterior = 1;
+                Si promedioRegistro = 100 Entonces
+                    Escribir "  -> ¡Calificacion maxima alcanzada (100)!";
+                FinSi;
+                Si promedioRegistro >= 70 Entonces
+                    observacionCalificacion = "Aprueba el registro";
+                SiNo
+                    observacionCalificacion = "No aprueba el registro";
+                FinSi;
+                Si promedioRegistro >= 90 Entonces
+                    rangoCategoria = 1;
+                SiNo
+                    Si promedioRegistro >= 70 Entonces
+                        rangoCategoria = 2;
+                    SiNo
+                        Si promedioRegistro >= 50 Entonces
+                            rangoCategoria = 3;
+                        SiNo
+                            rangoCategoria = 4;
+                        FinSi;
+                    FinSi;
+                FinSi;
+                Segun rangoCategoria Hacer
+                    1:
+                        categoriaCalificacion = "Excelente";
+                        Si promedioRegistro >= 95 Entonces
+                            categoriaCalificacion = "Excelente Sobresaliente";
+                        SiNo
+                            categoriaCalificacion = "Excelente Regular";
+                        FinSi;
+                    2:
+                        categoriaCalificacion = "Aprobado";
+                    3:
+                        categoriaCalificacion = "En Recuperacion";
+                    4:
+                        categoriaCalificacion = "Reprobado";
+                FinSegun;
+                Si promedioRegistro > mayorValor Entonces
+                    mayorValor = promedioRegistro;
+                FinSi;
+                Si promedioRegistro < menorValor Entonces
+                    menorValor = promedioRegistro;
+                FinSi;
+                Escribir "  Clasificacion: "+categoriaCalificacion+" | "+observacionCalificacion;
+            FinPara;
+            promParcial = sumaParcial / tamGrupo;
+            Escribir ">> Promedio parcial del estudiante "+i+": "+promParcial+" | Valores repetidos consecutivos: "+repetidosParcial;
+        FinPara;
+        Si validos > 0 Entonces
+            promGeneral = sumaGeneral / validos;
+            Si promGeneral >= 90 Entonces
+                Si (rechazados = 0) Entonces
+                    clasificacionFinal = "Rendimiento Academico Excelente sin Observaciones";
+                SiNo
+                    clasificacionFinal = "Rendimiento Academico Excelente con Registros Corregidos";
+                FinSi;
+            SiNo
+                Si promGeneral >= 70 Entonces
+                    clasificacionFinal = "Rendimiento Academico Satisfactorio";
+                SiNo
+                    Si promGeneral >= 50 Entonces
+                        clasificacionFinal = "Rendimiento Academico en Desarrollo";
+                    SiNo
+                        clasificacionFinal = "Rendimiento Academico Bajo";
+                    FinSi;
+                FinSi;
+            FinSi;
+        SiNo
+            promGeneral = 0;
+            mayorValor = 0;
+            menorValor = 0;
+            clasificacionFinal = "Sin datos validos";
+        FinSi;
+        Escribir "";
+        Escribir "------------------------------------------";
+        Escribir "           INFORME GENERAL FINAL          ";
+        Escribir "------------------------------------------";
+        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+        Escribir "Cantidad de registros validos:        "+validos;
+        Escribir "Cantidad de registros rechazados:      "+rechazados;
+        Escribir "Valores repetidos detectados:         "+repetidosGeneral;
+        Escribir "Promedio general:                     "+promGeneral;
+        Escribir "Mayor valor registrado:               "+mayorValor;
+        Escribir "Menor valor registrado:               "+menorValor;
+        Escribir "Clasificacion final:                  "+clasificacionFinal;
+        Escribir "==========================================";
+        Escribir "¿Desea procesar otro lote de calificaciones? (S/N): ";
+        Leer repetirProceso;
+        repetirProceso = Mayusculas(repetirProceso);
+    Hasta Que repetirProceso != "S";
+FinAlgoritmo;

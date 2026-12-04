@@ -1,0 +1,243 @@
+Algoritmo SistemaAvanzadoControlAsistencia
+    Definir opcionMenu Como Caracter;
+    Definir cantGrupos, g, r, tamGrupo Como Entero;
+    Definir horasTrabajadas, sumaGrupo, promGrupo Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor Como Real;
+    Definir mejorPromedioGrupo, peorPromedioGrupo Como Real;
+    Definir grupoMejorProm, grupoPeorProm, tieneInforme Como Entero;
+    Definir totalIntentos, validos, rechazados, especialesGeneral, especialesGrupo Como Entero;
+    Definir porcentajeValidos, porcentajeRechazados, porcentajeEspeciales Como Real;
+    Definir rangoCategoria Como Entero;
+    Definir categoriaAsistencia, observacionAsistencia, clasificacionFinal Como Cadena;
+    tamGrupo = 30;
+    tieneInforme = 0;
+    sumaGeneral = 0;
+    totalIntentos = 0;
+    validos = 0;
+    rechazados = 0;
+    especialesGeneral = 0;
+    mayorValor = -1;
+    menorValor = 241;
+    mejorPromedioGrupo = -1;
+    peorPromedioGrupo = 241;
+    grupoMejorProm = 0;
+    grupoPeorProm = 0;
+    promGeneral = 0;
+    porcentajeValidos = 0;
+    porcentajeRechazados = 0;
+    porcentajeEspeciales = 0;
+    clasificacionFinal = "Sin ejecucion registrada";
+    Repetir
+        Escribir "";
+        Escribir "=== SISTEMA AVANZADO DE CONTROL DE ASISTENCIA ===";
+        Escribir "1. Ejecutar procesamiento de grupos y registros";
+        Escribir "2. Consultar ultimo informe general";
+        Escribir "3. Salir del sistema";
+        Escribir "Seleccione una opcion (1-3): ";
+        Leer opcionMenu;
+        opcionMenu = Mayusculas(opcionMenu);
+        Mientras (opcionMenu != "1") Y (opcionMenu != "2") Y (opcionMenu != "3") Hacer
+            Escribir "Opcion invalida. Seleccione 1, 2 o 3: ";
+            Leer opcionMenu;
+            opcionMenu = Mayusculas(opcionMenu);
+        FinMientras;
+        Si opcionMenu = "1" Entonces
+            sumaGeneral = 0;
+            totalIntentos = 0;
+            validos = 0;
+            rechazados = 0;
+            especialesGeneral = 0;
+            mayorValor = -1;
+            menorValor = 241;
+            mejorPromedioGrupo = -1;
+            peorPromedioGrupo = 241;
+            grupoMejorProm = 0;
+            grupoPeorProm = 0;
+            Escribir "Ingrese la cantidad de grupos a procesar: ";
+            Leer cantGrupos;
+            Mientras cantGrupos <= 0 Hacer
+                Escribir "Error: la cantidad de grupos debe ser mayor que 0. Intente nuevamente: ";
+                Leer cantGrupos;
+            FinMientras;
+            Para g = 1 Hasta cantGrupos Con Paso 1 Hacer
+                sumaGrupo = 0;
+                especialesGrupo = 0;
+                Escribir "";
+                Escribir "--- INFORME PARCIAL - GRUPO "+g+" ("+tamGrupo+" registros) ---";
+                Para r = 1 Hasta tamGrupo Con Paso 1 Hacer
+                    Escribir "Grupo "+g+" - Registro "+r+" (0 a 240 horas): ";
+                    Leer horasTrabajadas;
+                    totalIntentos = totalIntentos + 1;
+                    Mientras (horasTrabajadas < 0) O (horasTrabajadas > 240) Hacer
+                        rechazados = rechazados + 1;
+                        Escribir "Dato invalido. Las horas trabajadas deben estar entre 0 y 240. Ingrese nuevamente: ";
+                        Leer horasTrabajadas;
+                        totalIntentos = totalIntentos + 1;
+                    FinMientras;
+                    validos = validos + 1;
+                    sumaGrupo = sumaGrupo + horasTrabajadas;
+                    sumaGeneral = sumaGeneral + horasTrabajadas;
+                    Si horasTrabajadas = 240 Entonces
+                        especialesGrupo = especialesGrupo + 1;
+                        especialesGeneral = especialesGeneral + 1;
+                        Escribir "  -> Registro especial: tope maximo de 240 horas alcanzado!";
+                    FinSi;
+                    Si horasTrabajadas >= 160 Entonces
+                        observacionAsistencia = "Cumple carga laboral base";
+                    SiNo
+                        observacionAsistencia = "Por debajo de la carga laboral base";
+                    FinSi;
+                    Si horasTrabajadas >= 200 Entonces
+                        rangoCategoria = 1;
+                    SiNo
+                        Si horasTrabajadas >= 160 Entonces
+                            rangoCategoria = 2;
+                        SiNo
+                            Si horasTrabajadas >= 80 Entonces
+                                rangoCategoria = 3;
+                            SiNo
+                                rangoCategoria = 4;
+                            FinSi;
+                        FinSi;
+                    FinSi;
+                    Segun rangoCategoria Hacer
+                        1:
+                            Si g <= 2 Entonces
+                                Si horasTrabajadas >= 220 Entonces
+                                    categoriaAsistencia = "Sobrecarga Turno Principal Alta";
+                                SiNo
+                                    categoriaAsistencia = "Sobrecarga Turno Principal Moderada";
+                                FinSi;
+                            SiNo
+                                Si horasTrabajadas >= 220 Entonces
+                                    categoriaAsistencia = "Sobrecarga Turno General Alta";
+                                SiNo
+                                    categoriaAsistencia = "Sobrecarga Turno General Moderada";
+                                FinSi;
+                            FinSi;
+                        2:
+                            Si horasTrabajadas >= 180 Entonces
+                                categoriaAsistencia = "Jornada Completa Extendida";
+                            SiNo
+                                categoriaAsistencia = "Jornada Completa Estandar";
+                            FinSi;
+                        3:
+                            categoriaAsistencia = "Jornada Parcial";
+                        4:
+                            categoriaAsistencia = "Jornada Baja";
+                    FinSegun;
+                    Si horasTrabajadas > mayorValor Entonces
+                        mayorValor = horasTrabajadas;
+                    FinSi;
+                    Si horasTrabajadas < menorValor Entonces
+                        menorValor = horasTrabajadas;
+                    FinSi;
+                    Escribir "  Clasificacion: "+categoriaAsistencia+" | "+observacionAsistencia;
+                FinPara;
+                Si tamGrupo > 0 Entonces
+                    promGrupo = sumaGrupo / tamGrupo;
+                SiNo
+                    promGrupo = 0;
+                FinSi;
+                Si promGrupo > mejorPromedioGrupo Entonces
+                    mejorPromedioGrupo = promGrupo;
+                    grupoMejorProm = g;
+                FinSi;
+                Si promGrupo < peorPromedioGrupo Entonces
+                    peorPromedioGrupo = promGrupo;
+                    grupoPeorProm = g;
+                FinSi;
+                Escribir ">> Suma parcial grupo "+g+": "+sumaGrupo+" | Promedio parcial: "+promGrupo+" | Especiales grupo: "+especialesGrupo;
+            FinPara;
+            Si validos > 0 Entonces
+                promGeneral = sumaGeneral / validos;
+                Si mayorValor < 0 Entonces
+                    mayorValor = 0;
+                FinSi;
+                Si menorValor > 240 Entonces
+                    menorValor = 0;
+                FinSi;
+                Si promGeneral >= 200 Entonces
+                    Si rechazados = 0 Entonces
+                        clasificacionFinal = "Asistencia Laboral Superior sin Rechazos";
+                    SiNo
+                        clasificacionFinal = "Asistencia Laboral Superior con Registros Corregidos";
+                    FinSi;
+                SiNo
+                    Si promGeneral >= 160 Entonces
+                        Si especialesGeneral >= 5 Entonces
+                            clasificacionFinal = "Asistencia Completa con multiples topes maximos";
+                        SiNo
+                            clasificacionFinal = "Asistencia Completa Satisfactoria";
+                        FinSi;
+                    SiNo
+                        Si promGeneral >= 80 Entonces
+                            clasificacionFinal = "Asistencia Parcial en Seguimiento";
+                        SiNo
+                            clasificacionFinal = "Asistencia Laboral Critica Baja";
+                        FinSi;
+                    FinSi;
+                FinSi;
+            SiNo
+                promGeneral = 0;
+                mayorValor = 0;
+                menorValor = 0;
+                clasificacionFinal = "Sin datos validos";
+            FinSi;
+            Si totalIntentos > 0 Entonces
+                porcentajeValidos = (validos * 100) / totalIntentos;
+                porcentajeRechazados = (rechazados * 100) / totalIntentos;
+            SiNo
+                porcentajeValidos = 0;
+                porcentajeRechazados = 0;
+            FinSi;
+            Si validos > 0 Entonces
+                porcentajeEspeciales = (especialesGeneral * 100) / validos;
+            SiNo
+                porcentajeEspeciales = 0;
+            FinSi;
+            tieneInforme = 1;
+            Escribir "";
+            Escribir "--------------------------------------------------";
+            Escribir "              INFORME GENERAL FINAL               ";
+            Escribir "--------------------------------------------------";
+            Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+            Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
+            Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
+            Escribir "Registros especiales (240 hrs):       "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
+            Escribir "Suma general acumulada:               "+sumaGeneral;
+            Escribir "Promedio general:                     "+promGeneral;
+            Escribir "Mayor valor registrado:               "+mayorValor;
+            Escribir "Menor valor registrado:               "+menorValor;
+            Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
+            Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
+            Escribir "Clasificacion final:                  "+clasificacionFinal;
+            Escribir "==================================================";
+        SiNo
+            Si opcionMenu = "2" Entonces
+                Si tieneInforme = 1 Entonces
+                    Escribir "";
+                    Escribir "--------------------------------------------------";
+                    Escribir "           CONSULTA DE INFORME GENERAL            ";
+                    Escribir "--------------------------------------------------";
+                    Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+                    Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
+                    Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
+                    Escribir "Registros especiales (240 hrs):       "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
+                    Escribir "Suma general acumulada:               "+sumaGeneral;
+                    Escribir "Promedio general:                     "+promGeneral;
+                    Escribir "Mayor valor registrado:               "+mayorValor;
+                    Escribir "Menor valor registrado:               "+menorValor;
+                    Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
+                    Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
+                    Escribir "Clasificacion final:                  "+clasificacionFinal;
+                    Escribir "==================================================";
+                SiNo
+                    Escribir "Aun no existe un informe procesado. Seleccione la opcion 1 primero.";
+                FinSi;
+            SiNo
+                Escribir "Finalizando el sistema de manera controlada...";
+            FinSi;
+        FinSi;
+    Hasta Que opcionMenu = "3";
+FinAlgoritmo;
