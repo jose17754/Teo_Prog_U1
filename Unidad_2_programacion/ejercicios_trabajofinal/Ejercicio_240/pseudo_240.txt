@@ -14,7 +14,7 @@ Algoritmo SistemaDistribucionLogistica
         rechazados = 0;
         mayorValor = -1;
         menorValor = 501;
-        Escribir "=== SISTEMA DE DISTRIBUCION LOGISTICA ===";
+        Escribir "SISTEMA DE DISTRIBUCION LOGISTICA";
         Escribir "Ingrese la cantidad de repartidores a procesar: ";
         Leer cantRepartidores;
         Mientras cantRepartidores <= 0 Hacer
@@ -24,7 +24,7 @@ Algoritmo SistemaDistribucionLogistica
         Para i = 1 Hasta cantRepartidores Con Paso 1 Hacer
             sumaParcial = 0;
             Escribir "";
-            Escribir "--- Repartidor "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Escribir "Repartidor "+i+" (Grupo de "+tamGrupo+" registros)";
             Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
                 Escribir "Repartidor "+i+" - Registro "+j+" (0 a 500 paquetes): ";
                 Leer entregasRealizadas;
@@ -108,22 +108,20 @@ Algoritmo SistemaDistribucionLogistica
             promGeneral = 0;
             mayorValor = 0;
             menorValor = 0;
-            clasificacionFinal = "Sin datos validos";
+            clasificacionFinal="Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
-        Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
+
+        Escribir "INFORME GENERAL FINAL";
         Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
         Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
+        Escribir "Cantidad de registros rechazados:     "+rechazados;
         Escribir "Promedio general:                     "+promGeneral;
         Escribir "Mayor valor registrado:               "+mayorValor;
         Escribir "Menor valor registrado:               "+menorValor;
         Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
+
         Escribir "¿Desea procesar otro lote de entregas? (S/N): ";
         Leer repetirProceso;
         repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+    Hasta Que repetirProceso != "N";
 FinAlgoritmo;

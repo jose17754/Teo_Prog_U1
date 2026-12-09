@@ -2,10 +2,10 @@ package Ejercicio_238;
 import java.util.Scanner;
 
 public class E238 {
-
+//se defie la fucio pricipal
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        // se definen las variables
         String repetirProceso;
         int cantFacturas, i, j, tamGrupo;
         double importe, sumaParcial, promParcial;
@@ -16,7 +16,7 @@ public class E238 {
         String categoriaOperacion, observacionOperacion, clasificacionFinal;
 
         tamGrupo = 30;
-
+// se inicia el bucle principal para repetir el proceso do while
         do {
             sumaGeneral = 0;
             totalIntentos = 0;
@@ -50,7 +50,7 @@ public class E238 {
                         importe = scanner.nextDouble();
                         totalIntentos = totalIntentos + 1;
                     }
-
+                    // Se procesan los registros validos
                     validos = validos + 1;
                     sumaParcial = sumaParcial + importe;
                     sumaGeneral = sumaGeneral + importe;
@@ -80,7 +80,7 @@ public class E238 {
                             }
                         }
                     }
-
+                    // Se determina la categoria de la operacion segun el rango co u switch
                     switch (rangoCategoria) {
                         case 1:
                             categoriaOperacion = "Mayor Cuantia";
@@ -145,21 +145,19 @@ public class E238 {
                 clasificacionFinal = "Sin datos validos";
             }
 
-            System.out.println();
-            System.out.println("------------------------------------------");
-            System.out.println("           INFORME GENERAL FINAL          ");
-            System.out.println("------------------------------------------");
-            System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-            System.out.println("Cantidad de registros validos:        " + validos);
-            System.out.println("Cantidad de registros rechazados:      " + rechazados);
-            System.out.println("Promedio general:                     " + promGeneral);
-            System.out.println("Mayor valor registrado:               " + mayorValor);
-            System.out.println("Menor valor registrado:               " + menorValor);
-            System.out.println("Clasificacion final:                  " + clasificacionFinal);
-            System.out.println("==========================================");
+            // Se imprime el informe final
+            System.out.println("INFORME GENERAL FINAL");
+            System.out.println("Total procesado (intentos/lecturas):" + totalIntentos);
+            System.out.println("Cantidad de registros validos:  " + validos);
+            System.out.println("Cantidad de registros rechazados:   " + rechazados);
+            System.out.println("Promedio general          " + promGeneral);
+            System.out.println("Mayor valor registrado         " + mayorValor);
+            System.out.println("Menor valor registrado " + menorValor);
+            System.out.println("Clasificacion final      " + clasificacionFinal);
+            // Se pregunta al usuario si desea repetir el proceso
             System.out.print("¿Desea procesar otro lote de facturacion? (S/N): ");
             repetirProceso = scanner.next().toUpperCase();
-        } while (repetirProceso.equals("S"));
+        } while (repetirProceso.equals("N"));
 
         scanner.close();
     }

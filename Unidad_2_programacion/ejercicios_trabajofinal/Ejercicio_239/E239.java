@@ -1,12 +1,10 @@
 package Ejercicio_239;
-
 import java.util.Scanner;
-
 public class E239 {
-
+    //se define la funcion principal main
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        // Variables para el proceso de evaluación
         String repetirProceso;
         int cantParticipantes, i, j, tamGrupo;
         double nivelAlcanzado, sumaParcial, promParcial;
@@ -14,9 +12,8 @@ public class E239 {
         int totalIntentos, validos, rechazados;
         int rangoCategoria;
         String categoriaNivel, observacionNivel, clasificacionFinal;
-
-        tamGrupo = 30;
-
+        tamGrupo=30;
+        // Bucle principal para repetir el proceso según la elección del usuario
         do {
             sumaGeneral = 0;
             totalIntentos = 0;
@@ -24,21 +21,21 @@ public class E239 {
             rechazados = 0;
             mayorValor = -1;
             menorValor = 101;
-
-            System.out.println("=== ADMINISTRACION DE UNA ACADEMIA ===");
-            System.out.print("Ingrese la cantidad de participantes a procesar: ");
-            cantParticipantes = scanner.nextInt();
+            //inicio del proceso
+            System.out.println("ADMINISTRACION DE UNA ACADEMIA");
+            System.out.print("Ingrese la cantidad de participantes a procesar");
+            cantParticipantes=scanner.nextInt();
 
             while (cantParticipantes <= 0) {
                 System.out.print("Error: la cantidad de participantes debe ser mayor que 0. Intente nuevamente: ");
                 cantParticipantes = scanner.nextInt();
             }
-
+            // Bucle para procesar cada participante
             for (i = 1; i <= cantParticipantes; i += 1) {
                 sumaParcial = 0;
                 System.out.println();
                 System.out.println("--- Participante " + i + " (Grupo de " + tamGrupo + " registros) ---");
-
+                // Solicitud de registros de nivel alcanzado para cada participante
                 for (j = 1; j <= tamGrupo; j += 1) {
                     System.out.print("Participante " + i + " - Registro " + j + " (0 a 100 puntos): ");
                     nivelAlcanzado = scanner.nextDouble();
@@ -51,20 +48,20 @@ public class E239 {
                         totalIntentos = totalIntentos + 1;
                     }
 
-                    validos = validos + 1;
-                    sumaParcial = sumaParcial + nivelAlcanzado;
-                    sumaGeneral = sumaGeneral + nivelAlcanzado;
-
-                    if (nivelAlcanzado == 100) {
-                        System.out.println("  -> ¡Puntaje maximo alcanzado (100)!");
+                    validos+=1;
+                    sumaParcial=sumaParcial+nivelAlcanzado;
+                    sumaGeneral=sumaGeneral+nivelAlcanzado;
+                    // Mensaje especial si se alcanza el puntaje maximo
+                    if (nivelAlcanzado==100) {
+                        System.out.println("¡Puntaje maximo alcanzado (100)!");
                     }
-
+                    // Clasificacion del nivel alcanzado mediate uso de if-else
                     if (nivelAlcanzado >= 70) {
                         observacionNivel = "Aprueba la evaluacion";
                     } else {
                         observacionNivel = "No aprueba la evaluacion";
                     }
-
+                    // Clasificacion del nivel alcanzado mediate uso de if-else
                     if (nivelAlcanzado >= 90) {
                         rangoCategoria = 1;
                     } else {
@@ -78,7 +75,7 @@ public class E239 {
                             }
                         }
                     }
-
+                    // Clasificacion del nivel alcanzado mediate uso de switch
                     switch (rangoCategoria) {
                         case 1:
                             categoriaNivel = "Sobresaliente";
@@ -116,7 +113,7 @@ public class E239 {
                 promParcial = sumaParcial / tamGrupo;
                 System.out.println(">> Promedio parcial del participante " + i + ": " + promParcial);
             }
-
+            // Calculo del promedio general y clasificacion final
             if (validos > 0) {
                 promGeneral = sumaGeneral / validos;
                 if (promGeneral >= 90) {
@@ -143,22 +140,24 @@ public class E239 {
                 clasificacionFinal = "Sin datos validos";
             }
 
-            System.out.println();
-            System.out.println("------------------------------------------");
-            System.out.println("           INFORME GENERAL FINAL          ");
-            System.out.println("------------------------------------------");
-            System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-            System.out.println("Cantidad de registros validos:        " + validos);
-            System.out.println("Cantidad de registros rechazados:      " + rechazados);
-            System.out.println("Promedio general:                     " + promGeneral);
-            System.out.println("Mayor valor registrado:               " + mayorValor);
-            System.out.println("Menor valor registrado:               " + menorValor);
-            System.out.println("Clasificacion final:                  " + clasificacionFinal);
-            System.out.println("==========================================");
+
+
+            // Informe final del proceso
+            System.out.println("INFORME GENERAL FINAL");
+            System.out.println("Total procesado (intentos)"+totalIntentos);
+            System.out.println("Cantidad de registros validos"+validos);
+            System.out.println("Cantidad de registros rechazados"+rechazados);
+            System.out.println("Promedio general"+promGeneral);
+            System.out.println("Mayor valor registrado"+mayorValor);
+            System.out.println("Menor valor registrado"+menorValor);
+            System.out.println("Clasificacion final"+clasificacionFinal);
+            //Se solicita al usuario si desea procesar otro lote de evaluaciones
             System.out.print("¿Desea procesar otro lote de evaluaciones? (S/N): ");
             repetirProceso = scanner.next().toUpperCase();
-        } while (!repetirProceso.equals("S"));
+        } while (!repetirProceso.equals("N"));
 
         scanner.close();
+
+
     }
 }

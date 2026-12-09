@@ -2,10 +2,10 @@ package Ejercicio_685;
 import java.util.Scanner;
 
 public class E685 {
-
+    //Se define la clase principal del programa
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        //Se definen las variables necesarias
         String opcionMenu;
         int cantGrupos, g, r, tamGrupo;
         double puntaje, sumaGrupo, promGrupo;
@@ -16,7 +16,7 @@ public class E685 {
         double porcentajeValidos, porcentajeRechazados, porcentajeEspeciales;
         int rangoCategoria;
         String categoriaRegistro, observacionEspecial, clasificacionFinal;
-
+        //Se inicializan las variables
         tamGrupo = 30;
         tieneInforme = 0;
         sumaGeneral = 0;
@@ -35,21 +35,20 @@ public class E685 {
         porcentajeRechazados = 0;
         porcentajeEspeciales = 0;
         clasificacionFinal = "Sin ejecucion registrada";
-
+        //Se inicia el bucle principal del programa
         do {
-            System.out.println();
-            System.out.println("=== SISTEMA AVANZADO DE ADMINISTRACION DE TORNEOS DEPORTIVOS ===");
+            System.out.println("SISTEMA AVANZADO DE ADMINISTRACION DE TORNEOS DEPORTIVOS");
             System.out.println("1. Ejecutar procesamiento de grupos y registros");
             System.out.println("2. Consultar ultimo informe general");
             System.out.println("3. Salir del sistema");
             System.out.print("Seleccione una opcion (1-3): ");
             opcionMenu = scanner.next().toUpperCase();
-
+            //Se valida la opcion ingresada por el usuario
             while ((!opcionMenu.equals("1")) && (!opcionMenu.equals("2")) && (!opcionMenu.equals("3"))) {
                 System.out.print("Opcion invalida. Seleccione 1, 2 o 3: ");
                 opcionMenu = scanner.next().toUpperCase();
             }
-
+            //Se ejecuta la opcion seleccionada por el usuario
             if (opcionMenu.equals("1")) {
                 sumaGeneral = 0;
                 totalIntentos = 0;
@@ -118,7 +117,7 @@ public class E685 {
                                 }
                             }
                         }
-
+                        //Se determina la categoria del registro basado en el puntaje y el rango mediate el switch
                         switch (rangoCategoria) {
                             case 1:
                                 if (g <= 2) {
@@ -160,7 +159,7 @@ public class E685 {
                         if (puntaje < menorValor) {
                             menorValor = puntaje;
                         }
-
+                        //Se imprime la clasificacion y observacion del registro
                         System.out.println("  Clasificacion: " + categoriaRegistro + " | " + observacionEspecial);
                     }
 
@@ -234,30 +233,23 @@ public class E685 {
                 }
 
                 tieneInforme = 1;
-
-                System.out.println();
-                System.out.println("--------------------------------------------------");
-                System.out.println("              INFORME GENERAL FINAL               ");
-                System.out.println("--------------------------------------------------");
-                System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-                System.out.println("Cantidad de registros validos:        " + validos + " (" + porcentajeValidos + "%)");
-                System.out.println("Cantidad de registros rechazados:      " + rechazados + " (" + porcentajeRechazados + "%)");
-                System.out.println("Registros especiales (500 pts):       " + especialesGeneral + " (" + porcentajeEspeciales + "% de validos)");
-                System.out.println("Suma general acumulada:               " + sumaGeneral);
-                System.out.println("Promedio general:                     " + promGeneral);
-                System.out.println("Mayor valor registrado:               " + mayorValor);
-                System.out.println("Menor valor registrado:               " + menorValor);
-                System.out.println("Grupo con mayor promedio:             Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
-                System.out.println("Grupo con menor promedio:             Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
+                //Se imprime el informe final del procesamiento
+                System.out.println("          INFORME GENERAL FINAL           ");
+                System.out.println("Total procesado (intentos/lecturas) " + totalIntentos);
+                System.out.println("Cantidad de registros validos       " + validos + " (" + porcentajeValidos + "%)");
+                System.out.println("Cantidad de registros rechazados    " + rechazados + " (" + porcentajeRechazados + "%)");
+                System.out.println("Registros especiales (500 pts)      " + especialesGeneral + " (" + porcentajeEspeciales + "% de validos)");
+                System.out.println("Suma general acumulada              " + sumaGeneral);
+                System.out.println("Promedio general                    " + promGeneral);
+                System.out.println("Mayor valor registrado              " + mayorValor);
+                System.out.println("Menor valor registrado              " + menorValor);
+                System.out.println("Grupo con mayor promedio      Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
+                System.out.println("Grupo con menor promedio      Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
                 System.out.println("Clasificacion final:                  " + clasificacionFinal);
-                System.out.println("==================================================");
             } else {
                 if (opcionMenu.equals("2")) {
                     if (tieneInforme == 1) {
-                        System.out.println();
-                        System.out.println("--------------------------------------------------");
-                        System.out.println("           CONSULTA DE INFORME GENERAL            ");
-                        System.out.println("--------------------------------------------------");
+                        System.out.println("       CONSULTA DE INFORME GENERAL        ");
                         System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
                         System.out.println("Cantidad de registros validos:        " + validos + " (" + porcentajeValidos + "%)");
                         System.out.println("Cantidad de registros rechazados:      " + rechazados + " (" + porcentajeRechazados + "%)");
@@ -269,7 +261,6 @@ public class E685 {
                         System.out.println("Grupo con mayor promedio:             Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
                         System.out.println("Grupo con menor promedio:             Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
                         System.out.println("Clasificacion final:                  " + clasificacionFinal);
-                        System.out.println("==================================================");
                     } else {
                         System.out.println("Aun no existe un informe procesado. Seleccione la opcion 1 primero.");
                     }
@@ -277,8 +268,8 @@ public class E685 {
                     System.out.println("Finalizando el sistema de manera controlada...");
                 }
             }
+        //Se finaliza el bucle principal del programa y se cierra el scanner
         } while (!opcionMenu.equals("3"));
-
         scanner.close();
     }
 }

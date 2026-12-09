@@ -29,7 +29,7 @@ Algoritmo SistemaAvanzadoControlAsistencia
     clasificacionFinal = "Sin ejecucion registrada";
     Repetir
         Escribir "";
-        Escribir "=== SISTEMA AVANZADO DE CONTROL DE ASISTENCIA ===";
+        Escribir "SISTEMA AVANZADO DE CONTROL DE ASISTENCIA";
         Escribir "1. Ejecutar procesamiento de grupos y registros";
         Escribir "2. Consultar ultimo informe general";
         Escribir "3. Salir del sistema";
@@ -63,7 +63,7 @@ Algoritmo SistemaAvanzadoControlAsistencia
                 sumaGrupo = 0;
                 especialesGrupo = 0;
                 Escribir "";
-                Escribir "--- INFORME PARCIAL - GRUPO "+g+" ("+tamGrupo+" registros) ---";
+                Escribir "INFORME PARCIAL - GRUPO "+g+" ("+tamGrupo+" registros)";
                 Para r = 1 Hasta tamGrupo Con Paso 1 Hacer
                     Escribir "Grupo "+g+" - Registro "+r+" (0 a 240 horas): ";
                     Leer horasTrabajadas;
@@ -197,10 +197,7 @@ Algoritmo SistemaAvanzadoControlAsistencia
                 porcentajeEspeciales = 0;
             FinSi;
             tieneInforme = 1;
-            Escribir "";
-            Escribir "--------------------------------------------------";
             Escribir "              INFORME GENERAL FINAL               ";
-            Escribir "--------------------------------------------------";
             Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
             Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
             Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
@@ -212,14 +209,10 @@ Algoritmo SistemaAvanzadoControlAsistencia
             Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
             Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
             Escribir "Clasificacion final:                  "+clasificacionFinal;
-            Escribir "==================================================";
         SiNo
             Si opcionMenu = "2" Entonces
                 Si tieneInforme = 1 Entonces
-                    Escribir "";
-                    Escribir "--------------------------------------------------";
                     Escribir "           CONSULTA DE INFORME GENERAL            ";
-                    Escribir "--------------------------------------------------";
                     Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
                     Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
                     Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
@@ -231,7 +224,6 @@ Algoritmo SistemaAvanzadoControlAsistencia
                     Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
                     Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
                     Escribir "Clasificacion final:                  "+clasificacionFinal;
-                    Escribir "==================================================";
                 SiNo
                     Escribir "Aun no existe un informe procesado. Seleccione la opcion 1 primero.";
                 FinSi;

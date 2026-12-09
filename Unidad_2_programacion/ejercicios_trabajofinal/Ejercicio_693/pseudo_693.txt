@@ -1,0 +1,262 @@
+Algoritmo SistemaAvanzadoAdministracionInventario
+    Definir opcionMenu Como Caracter;
+    Definir cantGrupos, g, r, tamGrupo Como Entero;
+    Definir stockUnidades, sumaGrupo, promGrupo Como Real;
+    Definir sumaGeneral, promGeneral, mayorValor, menorValor, valorAnterior Como Real;
+    Definir mejorPromedioGrupo, peorPromedioGrupo Como Real;
+    Definir grupoMejorProm, grupoPeorProm, tieneInforme, tieneAnterior Como Entero;
+    Definir totalIntentos, validos, rechazados, especialesGeneral, especialesGrupo Como Entero;
+    Definir repetidosGeneral, repetidosGrupo Como Entero;
+    Definir porcentajeValidos, porcentajeRechazados, porcentajeEspeciales, porcentajeRepetidos Como Real;
+    Definir rangoCategoria Como Entero;
+    Definir categoriaInventario, observacionInventario, clasificacionFinal Como Cadena;
+    tamGrupo = 40;
+    tieneInforme = 0;
+    sumaGeneral = 0;
+    totalIntentos = 0;
+    validos = 0;
+    rechazados = 0;
+    especialesGeneral = 0;
+    repetidosGeneral = 0;
+    mayorValor = -1;
+    menorValor = 1001;
+    mejorPromedioGrupo = -1;
+    peorPromedioGrupo = 1001;
+    grupoMejorProm = 0;
+    grupoPeorProm = 0;
+    promGeneral = 0;
+    porcentajeValidos = 0;
+    porcentajeRechazados = 0;
+    porcentajeEspeciales = 0;
+    porcentajeRepetidos = 0;
+    clasificacionFinal = "Sin ejecucion registrada";
+    Repetir
+        Escribir "";
+        Escribir "=== SISTEMA AVANZADO DE ADMINISTRACION DE INVENTARIO ===";
+        Escribir "1. Ejecutar procesamiento de grupos y registros";
+        Escribir "2. Consultar ultimo informe general";
+        Escribir "3. Salir del sistema";
+        Escribir "Seleccione una opcion (1-3): ";
+        Leer opcionMenu;
+        opcionMenu = Mayusculas(opcionMenu);
+        Mientras (opcionMenu != "1") Y (opcionMenu != "2") Y (opcionMenu != "3") Hacer
+            Escribir "Opcion invalida. Seleccione 1, 2 o 3: ";
+            Leer opcionMenu;
+            opcionMenu = Mayusculas(opcionMenu);
+        FinMientras;
+        Si opcionMenu = "1" Entonces
+            sumaGeneral = 0;
+            totalIntentos = 0;
+            validos = 0;
+            rechazados = 0;
+            especialesGeneral = 0;
+            repetidosGeneral = 0;
+            mayorValor = -1;
+            menorValor = 1001;
+            mejorPromedioGrupo = -1;
+            peorPromedioGrupo = 1001;
+            grupoMejorProm = 0;
+            grupoPeorProm = 0;
+            Escribir "Ingrese la cantidad de grupos a procesar: ";
+            Leer cantGrupos;
+            Mientras cantGrupos <= 0 Hacer
+                Escribir "Error: la cantidad de grupos debe ser mayor que 0. Intente nuevamente: ";
+                Leer cantGrupos;
+            FinMientras;
+            Para g = 1 Hasta cantGrupos Con Paso 1 Hacer
+                sumaGrupo = 0;
+                especialesGrupo = 0;
+                repetidosGrupo = 0;
+                tieneAnterior = 0;
+                Escribir "";
+                Escribir "--- INFORME PARCIAL - GRUPO "+g+" ("+tamGrupo+" registros) ---";
+                Para r = 1 Hasta tamGrupo Con Paso 1 Hacer
+                    Escribir "Grupo "+g+" - Registro "+r+" (0 a 1000 unidades): ";
+                    Leer stockUnidades;
+                    totalIntentos = totalIntentos + 1;
+                    Mientras (stockUnidades < 0) O (stockUnidades > 1000) Hacer
+                        rechazados = rechazados + 1;
+                        Escribir "Dato invalido. El stock debe estar entre 0 y 1000 unidades. Ingrese nuevamente: ";
+                        Leer stockUnidades;
+                        totalIntentos = totalIntentos + 1;
+                    FinMientras;
+                    validos = validos + 1;
+                    sumaGrupo = sumaGrupo + stockUnidades;
+                    sumaGeneral = sumaGeneral + stockUnidades;
+                    Si tieneAnterior = 1 Entonces
+                        Si stockUnidades = valorAnterior Entonces
+                            repetidosGrupo = repetidosGrupo + 1;
+                            repetidosGeneral = repetidosGeneral + 1;
+                            Escribir "  -> Valor repetido respecto al registro anterior ("+stockUnidades+").";
+                        FinSi;
+                    FinSi;
+                    valorAnterior = stockUnidades;
+                    tieneAnterior = 1;
+                    Si stockUnidades = 1000 Entonces
+                        especialesGrupo = especialesGrupo + 1;
+                        especialesGeneral = especialesGeneral + 1;
+                        Escribir "  -> Registro especial: stock maximo de 1000 unidades alcanzado!";
+                    FinSi;
+                    Si stockUnidades >= 200 Entonces
+                        observacionInventario = "Stock suficiente sobre reserva minima";
+                    SiNo
+                        observacionInventario = "Stock por debajo de reserva minima";
+                    FinSi;
+                    Si stockUnidades >= 700 Entonces
+                        rangoCategoria = 1;
+                    SiNo
+                        Si stockUnidades >= 300 Entonces
+                            rangoCategoria = 2;
+                        SiNo
+                            Si stockUnidades >= 50 Entonces
+                                rangoCategoria = 3;
+                            SiNo
+                                rangoCategoria = 4;
+                            FinSi;
+                        FinSi;
+                    FinSi;
+                    Segun rangoCategoria Hacer
+                        1:
+                            Si g <= 2 Entonces
+                                Si stockUnidades >= 900 Entonces
+                                    categoriaInventario = "Stock Alto Bodega Principal Critico";
+                                SiNo
+                                    categoriaInventario = "Stock Alto Bodega Principal Regular";
+                                FinSi;
+                            SiNo
+                                Si stockUnidades >= 900 Entonces
+                                    categoriaInventario = "Stock Alto Bodega General Critico";
+                                SiNo
+                                    categoriaInventario = "Stock Alto Bodega General Regular";
+                                FinSi;
+                            FinSi;
+                        2:
+                            Si stockUnidades >= 500 Entonces
+                                categoriaInventario = "Existencia Optima Alta";
+                            SiNo
+                                categoriaInventario = "Existencia Optima Regular";
+                            FinSi;
+                        3:
+                            categoriaInventario = "Existencia Moderada";
+                        4:
+                            categoriaInventario = "Existencia Critica";
+                    FinSegun;
+                    Si stockUnidades > mayorValor Entonces
+                        mayorValor = stockUnidades;
+                    FinSi;
+                    Si stockUnidades < menorValor Entonces
+                        menorValor = stockUnidades;
+                    FinSi;
+                    Escribir "  Clasificacion: "+categoriaInventario+" | "+observacionInventario;
+                FinPara;
+                Si tamGrupo > 0 Entonces
+                    promGrupo = sumaGrupo / tamGrupo;
+                SiNo
+                    promGrupo = 0;
+                FinSi;
+                Si promGrupo > mejorPromedioGrupo Entonces
+                    mejorPromedioGrupo = promGrupo;
+                    grupoMejorProm = g;
+                FinSi;
+                Si promGrupo < peorPromedioGrupo Entonces
+                    peorPromedioGrupo = promGrupo;
+                    grupoPeorProm = g;
+                FinSi;
+                Escribir ">> Suma parcial grupo "+g+": "+sumaGrupo+" | Promedio parcial: "+promGrupo+" | Especiales grupo: "+especialesGrupo+" | Repetidos consecutivos grupo: "+repetidosGrupo;
+            FinPara;
+            Si validos > 0 Entonces
+                promGeneral = sumaGeneral / validos;
+                Si mayorValor < 0 Entonces
+                    mayorValor = 0;
+                FinSi;
+                Si menorValor > 1000 Entonces
+                    menorValor = 0;
+                FinSi;
+                Si promGeneral >= 700 Entonces
+                    Si rechazados = 0 Entonces
+                        clasificacionFinal = "Inventario Elevado sin Rechazos";
+                    SiNo
+                        clasificacionFinal = "Inventario Elevado con Registros Corregidos";
+                    FinSi;
+                SiNo
+                    Si promGeneral >= 300 Entonces
+                        Si especialesGeneral >= 5 Entonces
+                            clasificacionFinal = "Inventario Optimo con multiples stocks maximos";
+                        SiNo
+                            clasificacionFinal = "Inventario Optimo Sostenido";
+                        FinSi;
+                    SiNo
+                        Si promGeneral >= 50 Entonces
+                            clasificacionFinal = "Inventario Moderado";
+                        SiNo
+                            clasificacionFinal = "Inventario Critico Bajo";
+                        FinSi;
+                    FinSi;
+                FinSi;
+            SiNo
+                promGeneral = 0;
+                mayorValor = 0;
+                menorValor = 0;
+                clasificacionFinal = "Sin datos validos";
+            FinSi;
+            Si totalIntentos > 0 Entonces
+                porcentajeValidos = (validos * 100) / totalIntentos;
+                porcentajeRechazados = (rechazados * 100) / totalIntentos;
+            SiNo
+                porcentajeValidos = 0;
+                porcentajeRechazados = 0;
+            FinSi;
+            Si validos > 0 Entonces
+                porcentajeEspeciales = (especialesGeneral * 100) / validos;
+                porcentajeRepetidos = (repetidosGeneral * 100) / validos;
+            SiNo
+                porcentajeEspeciales = 0;
+                porcentajeRepetidos = 0;
+            FinSi;
+            tieneInforme = 1;
+            Escribir "";
+            Escribir "--------------------------------------------------";
+            Escribir "              INFORME GENERAL FINAL               ";
+            Escribir "--------------------------------------------------";
+            Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+            Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
+            Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
+            Escribir "Registros especiales (1000 uds):     "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
+            Escribir "Valores repetidos consecutivos:       "+repetidosGeneral+" ("+porcentajeRepetidos+"% de validos)";
+            Escribir "Suma general acumulada:               "+sumaGeneral;
+            Escribir "Promedio general:                     "+promGeneral;
+            Escribir "Mayor valor registrado:               "+mayorValor;
+            Escribir "Menor valor registrado:               "+menorValor;
+            Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
+            Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
+            Escribir "Clasificacion final:                  "+clasificacionFinal;
+            Escribir "==================================================";
+        SiNo
+            Si opcionMenu = "2" Entonces
+                Si tieneInforme = 1 Entonces
+                    Escribir "";
+                    Escribir "--------------------------------------------------";
+                    Escribir "           CONSULTA DE INFORME GENERAL            ";
+                    Escribir "--------------------------------------------------";
+                    Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+                    Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
+                    Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
+                    Escribir "Registros especiales (1000 uds):     "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
+                    Escribir "Valores repetidos consecutivos:       "+repetidosGeneral+" ("+porcentajeRepetidos+"% de validos)";
+                    Escribir "Suma general acumulada:               "+sumaGeneral;
+                    Escribir "Promedio general:                     "+promGeneral;
+                    Escribir "Mayor valor registrado:               "+mayorValor;
+                    Escribir "Menor valor registrado:               "+menorValor;
+                    Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
+                    Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
+                    Escribir "Clasificacion final:                  "+clasificacionFinal;
+                    Escribir "==================================================";
+                SiNo
+                    Escribir "Aun no existe un informe procesado. Seleccione la opcion 1 primero.";
+                FinSi;
+            SiNo
+                Escribir "Finalizando el sistema de manera controlada...";
+            FinSi;
+        FinSi;
+    Hasta Que opcionMenu = "3";
+FinAlgoritmo;

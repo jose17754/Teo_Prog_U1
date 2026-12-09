@@ -1,11 +1,10 @@
 package Ejercicio_688;
 import java.util.Scanner;
-
 public class E688 {
-
+//defiimos clase pricipal y metodo main
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        //variables de control y acumuladores
         String opcionMenu;
         int cantGrupos, g, r, tamGrupo;
         double importe, sumaGrupo, promGrupo;
@@ -17,7 +16,7 @@ public class E688 {
         double porcentajeValidos, porcentajeRechazados, porcentajeEspeciales;
         int rangoCategoria;
         String categoriaFactura, observacionFactura, clasificacionFinal;
-
+        //inicializamos variables
         tamGrupo = 30;
         tieneInforme = 0;
         sumaGeneral = 0;
@@ -37,7 +36,7 @@ public class E688 {
         porcentajeRechazados = 0;
         porcentajeEspeciales = 0;
         clasificacionFinal = "Sin ejecucion registrada";
-
+        //se inicia el bucle principal del menu
         do {
             System.out.println();
             System.out.println("=== SISTEMA AVANZADO DE FACTURACION ===");
@@ -51,7 +50,7 @@ public class E688 {
                 System.out.print("Opcion invalida. Seleccione 1, 2 o 3: ");
                 opcionMenu = scanner.next().toUpperCase();
             }
-
+            //uso de if para determinar la opcion seleccionada
             if (opcionMenu.equals("1")) {
                 sumaGeneral = 0;
                 sumaImpuestoGeneral = 0;
@@ -132,7 +131,6 @@ public class E688 {
                                 }
                             }
                         }
-
                         switch (rangoCategoria) {
                             case 1:
                                 if (g <= 2) {
@@ -174,7 +172,7 @@ public class E688 {
                         if (importe < menorValor) {
                             menorValor = importe;
                         }
-
+                        // Mostrar detalles del registro procesado
                         System.out.println("  Clasificacion: " + categoriaFactura + " | Impuesto: " + impuestoRegistro + " | " + observacionFactura);
                     }
 
@@ -248,8 +246,7 @@ public class E688 {
                 }
 
                 tieneInforme = 1;
-
-                System.out.println();
+                // Mostrar informe general final
                 System.out.println("--------------------------------------------------");
                 System.out.println("              INFORME GENERAL FINAL               ");
                 System.out.println("--------------------------------------------------");
@@ -265,11 +262,10 @@ public class E688 {
                 System.out.println("Grupo con mayor promedio:             Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
                 System.out.println("Grupo con menor promedio:             Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
                 System.out.println("Clasificacion final:                  " + clasificacionFinal);
-                System.out.println("==================================================");
             } else {
+                    // Mostrar informe general si ya se ha procesado al menos un grupo
                 if (opcionMenu.equals("2")) {
                     if (tieneInforme == 1) {
-                        System.out.println();
                         System.out.println("--------------------------------------------------");
                         System.out.println("           CONSULTA DE INFORME GENERAL            ");
                         System.out.println("--------------------------------------------------");
@@ -285,7 +281,6 @@ public class E688 {
                         System.out.println("Grupo con mayor promedio:             Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
                         System.out.println("Grupo con menor promedio:             Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
                         System.out.println("Clasificacion final:                  " + clasificacionFinal);
-                        System.out.println("==================================================");
                     } else {
                         System.out.println("Aun no existe un informe procesado. Seleccione la opcion 1 primero.");
                     }
@@ -293,6 +288,7 @@ public class E688 {
                     System.out.println("Finalizando el sistema de manera controlada...");
                 }
             }
+            // Mostrar mensaje de salida del sistema
         } while (!opcionMenu.equals("3"));
 
         scanner.close();

@@ -7,16 +7,16 @@ Algoritmo SistemaFacturacion
     Definir totalIntentos, validos, rechazados Como Entero;
     Definir rangoCategoria Como Entero;
     Definir categoriaOperacion, observacionOperacion, clasificacionFinal Como Cadena;
-    tamGrupo = 30;
+    tamGrupo=30;
     Repetir
-        sumaGeneral = 0;
-        totalIntentos = 0;
-        validos = 0;
-        rechazados = 0;
-        mayorValor = -1;
-        menorValor = 10001;
-        Escribir "=== SISTEMA DE FACTURACION ===";
-        Escribir "Ingrese la cantidad de facturas a procesar: ";
+        sumaGeneral=0;
+        totalIntentos=0;
+        validos=0;
+        rechazados=0;
+        mayorValor=-1;
+        menorValor=10001;
+        Escribir "SISTEMA DE FACTURACION";
+        Escribir "Ingrese la cantidad de facturas a procesar:";
         Leer cantFacturas;
         Mientras cantFacturas <= 0 Hacer
             Escribir "Error: la cantidad de facturas debe ser mayor que 0. Intente nuevamente: ";
@@ -25,9 +25,9 @@ Algoritmo SistemaFacturacion
         Para i = 1 Hasta cantFacturas Con Paso 1 Hacer
             sumaParcial = 0;
             Escribir "";
-            Escribir "--- Factura "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Escribir "Factura "+i+" (Grupo de "+tamGrupo+" registros)";
             Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
-                Escribir "Factura "+i+" - Registro "+j+" (1 a 10000 dolares): ";
+                Escribir "Factura "+i+"-Registro"+j+"(1 a 10000 dolares):";
                 Leer importe;
                 totalIntentos = totalIntentos + 1;
                 Mientras (importe < 1) O (importe > 10000) Hacer
@@ -37,10 +37,10 @@ Algoritmo SistemaFacturacion
                     totalIntentos = totalIntentos + 1;
                 FinMientras;
                 validos = validos + 1;
-                sumaParcial = sumaParcial + importe;
-                sumaGeneral = sumaGeneral + importe;
-                impuesto = importe * 0.15;
-                totalConImpuesto = importe + impuesto;
+                sumaParcial = sumaParcial+importe;
+                sumaGeneral = sumaGeneral+importe;
+                impuesto = importe*0.15;
+                totalConImpuesto=importe+impuesto;
                 Si importe = 10000 Entonces
                     Escribir "  -> Importe maximo de factura alcanzado (10000)!";
                 FinSi;
@@ -113,20 +113,16 @@ Algoritmo SistemaFacturacion
             menorValor = 0;
             clasificacionFinal = "Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
-        Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
-        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-        Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
-        Escribir "Promedio general:                     "+promGeneral;
-        Escribir "Mayor valor registrado:               "+mayorValor;
-        Escribir "Menor valor registrado:               "+menorValor;
-        Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
+        Escribir "INFORME GENERAL FINAL";
+        Escribir "Total procesado (intentos/lecturas):"+totalIntentos;
+        Escribir "Cantidad de registros validos:    "+validos;
+        Escribir "Cantidad de registros rechazados:    "+rechazados;
+        Escribir "Promedio general:         "+promGeneral;
+        Escribir "Mayor valor registrado:         "+mayorValor;
+        Escribir "Menor valor registrado:        "+menorValor;
+        Escribir "Clasificacion final:       "+clasificacionFinal;
         Escribir "¿Desea procesar otro lote de facturacion? (S/N): ";
         Leer repetirProceso;
         repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+    Hasta Que repetirProceso = "S";
 FinAlgoritmo;

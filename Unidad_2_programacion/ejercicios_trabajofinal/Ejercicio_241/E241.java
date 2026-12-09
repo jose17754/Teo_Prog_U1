@@ -1,8 +1,7 @@
 package Ejercicio_241;
 import java.util.Scanner;
-
 public class E241 {
-
+    //Se define la funcion principal del programa
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -16,7 +15,7 @@ public class E241 {
 
         tamGrupo = 40;
         valorAnterior = 0;
-
+        // Se inicia el bucle principal del programa do-while
         do {
             sumaGeneral = 0;
             totalIntentos = 0;
@@ -25,11 +24,11 @@ public class E241 {
             repetidosGeneral = 0;
             mayorValor = -1;
             menorValor = 101;
-
-            System.out.println("=== SISTEMA DE CALIFICACIONES ACADEMICAS ===");
+            // Se solicita al usuario la cantidad de estudiantes a procesar
+            System.out.println("SISTEMA DE CALIFICACIONES ACADEMICAS");
             System.out.print("Ingrese la cantidad de estudiantes a procesar: ");
             cantEstudiantes = scanner.nextInt();
-
+            // Se valida que la cantidad de estudiantes sea mayor que 0
             while (cantEstudiantes <= 0) {
                 System.out.print("Error: la cantidad de estudiantes debe ser mayor que 0. Intente nuevamente: ");
                 cantEstudiantes = scanner.nextInt();
@@ -57,7 +56,7 @@ public class E241 {
                     validos = validos + 1;
                     sumaParcial = sumaParcial + promedioRegistro;
                     sumaGeneral = sumaGeneral + promedioRegistro;
-
+                    // Se verifica si el registro actual es igual al registro anterior
                     if (tieneAnterior == 1) {
                         if (promedioRegistro == valorAnterior) {
                             repetidosParcial = repetidosParcial + 1;
@@ -70,7 +69,7 @@ public class E241 {
                     tieneAnterior = 1;
 
                     if (promedioRegistro == 100) {
-                        System.out.println("  -> ¡Calificacion maxima alcanzada (100)!");
+                        System.out.println("¡Calificacion maxima alcanzada (100)!");
                     }
 
                     if (promedioRegistro >= 70) {
@@ -78,7 +77,7 @@ public class E241 {
                     } else {
                         observacionCalificacion = "No aprueba el registro";
                     }
-
+                    // Se determina la categoria de calificacion en base al promedio del registro
                     if (promedioRegistro >= 90) {
                         rangoCategoria = 1;
                     } else {
@@ -92,7 +91,7 @@ public class E241 {
                             }
                         }
                     }
-
+                    // Se utiliza un switch para asignar la categoria de calificacion correspondiente
                     switch (rangoCategoria) {
                         case 1:
                             categoriaCalificacion = "Excelente";
@@ -157,23 +156,22 @@ public class E241 {
                 clasificacionFinal = "Sin datos validos";
             }
 
-            System.out.println();
-            System.out.println("------------------------------------------");
-            System.out.println("           INFORME GENERAL FINAL          ");
-            System.out.println("------------------------------------------");
-            System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-            System.out.println("Cantidad de registros validos:        " + validos);
-            System.out.println("Cantidad de registros rechazados:      " + rechazados);
-            System.out.println("Valores repetidos detectados:         " + repetidosGeneral);
-            System.out.println("Promedio general:                     " + promGeneral);
-            System.out.println("Mayor valor registrado:               " + mayorValor);
-            System.out.println("Menor valor registrado:               " + menorValor);
-            System.out.println("Clasificacion final:                  " + clasificacionFinal);
-            System.out.println("==========================================");
+            // Se imprime el informe general final con los resultados del procesamiento
+            System.out.println("        INFORME GENERAL FINAL        ");
+            System.out.println("Total procesado (intentos/lecturas)  " + totalIntentos);
+            System.out.println("Cantidad de registros validos        " + validos);
+            System.out.println("Cantidad de registros rechazados     " + rechazados);
+            System.out.println("Valores repetidos detectados         " + repetidosGeneral);
+            System.out.println("Promedio general                     " + promGeneral);
+            System.out.println("Mayor valor registrado               " + mayorValor);
+            System.out.println("Menor valor registrado               " + menorValor);
+            System.out.println("Clasificacion final                  " + clasificacionFinal);
+            // Se solicita al usuario si desea repetir
             System.out.print("¿Desea procesar otro lote de calificaciones? (S/N): ");
             repetirProceso = scanner.next().toUpperCase();
-        } while (!repetirProceso.equals("S"));
+        } while (!repetirProceso.equals("N"));
 
+        
         scanner.close();
     }
 }

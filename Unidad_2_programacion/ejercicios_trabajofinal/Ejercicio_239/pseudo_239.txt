@@ -14,7 +14,7 @@ Algoritmo AdministracionAcademia
         rechazados = 0;
         mayorValor = -1;
         menorValor = 101;
-        Escribir "=== ADMINISTRACION DE UNA ACADEMIA ===";
+        Escribir "ADMINISTRACION DE UNA ACADEMIA";
         Escribir "Ingrese la cantidad de participantes a procesar: ";
         Leer cantParticipantes;
         Mientras cantParticipantes <= 0 Hacer
@@ -24,9 +24,9 @@ Algoritmo AdministracionAcademia
         Para i = 1 Hasta cantParticipantes Con Paso 1 Hacer
             sumaParcial = 0;
             Escribir "";
-            Escribir "--- Participante "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Escribir "--- Participante "+i+" (Grupo de "+tamGrupo+" registros)";
             Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
-                Escribir "Participante "+i+" - Registro "+j+" (0 a 100 puntos): ";
+                Escribir "Participante "+i+" - Registro "+j+" (0 a 100 puntos)";
                 Leer nivelAlcanzado;
                 totalIntentos = totalIntentos + 1;
                 Mientras (nivelAlcanzado < 0) O (nivelAlcanzado > 100) Hacer
@@ -87,43 +87,47 @@ Algoritmo AdministracionAcademia
         FinPara;
         Si validos > 0 Entonces
             promGeneral = sumaGeneral / validos;
+            
             Si promGeneral >= 90 Entonces
+            
                 Si (rechazados = 0) Entonces
                     clasificacionFinal = "Progreso de Excelencia sin Observaciones";
                 SiNo
+            
                     clasificacionFinal = "Progreso de Excelencia con Registros Corregidos";
                 FinSi;
             SiNo
+
                 Si promGeneral >= 70 Entonces
                     clasificacionFinal = "Progreso Satisfactorio";
                 SiNo
+
                     Si promGeneral >= 50 Entonces
                         clasificacionFinal = "Progreso en Desarrollo";
                     SiNo
+
                         clasificacionFinal = "Progreso Bajo";
                     FinSi;
                 FinSi;
             FinSi;
         SiNo
-            promGeneral = 0;
-            mayorValor = 0;
-            menorValor = 0;
-            clasificacionFinal = "Sin datos validos";
+            promGeneral=0;
+            mayorValor=0;
+            menorValor=0;
+            clasificacionFinal="Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
-        Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
-        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-        Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
-        Escribir "Promedio general:                     "+promGeneral;
-        Escribir "Mayor valor registrado:               "+mayorValor;
-        Escribir "Menor valor registrado:               "+menorValor;
-        Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
+
+
+        Escribir "INFORME GENERAL FINAL";
+        Escribir "Total procesado (intentos/lecturas)"+totalIntentos;
+        Escribir "Cantidad de registros validos"+validos;
+        Escribir "Cantidad de registros rechazados"+rechazados;
+        Escribir "Promedio general"+promGeneral;
+        Escribir "Mayor valor registrado"+mayorValor;
+        Escribir "Menor valor registrado"+menorValor;
+        Escribir "Clasificacion final"+clasificacionFinal;
         Escribir "¿Desea procesar otro lote de evaluaciones? (S/N): ";
         Leer repetirProceso;
-        repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+        repetirProceso=Mayusculas(repetirProceso);
+    Hasta Que repetirProceso !="N";
 FinAlgoritmo;

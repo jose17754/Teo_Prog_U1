@@ -1,10 +1,9 @@
 package Ejercicio_237;
 import java.util.Scanner;
 public class AsistenciaLaboral {
-
+//se definen las variables y se inicializan los contadores y acumuladores
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
         String repetirProceso;
         int cantTrabajadores, i, j, tamGrupo;
         double horasTrabajadas, sumaParcial, promParcial;
@@ -13,32 +12,29 @@ public class AsistenciaLaboral {
         int rangoCategoria;
         String categoriaAsistencia, observacionAsistencia, clasificacionFinal;
 
-        tamGrupo = 30;
-
+        tamGrupo=30;
+        //bucle principal para repetir el proceso de carga de datos
         do {
-            sumaGeneral = 0;
-            totalIntentos = 0;
-            validos = 0;
-            rechazados = 0;
-            mayorValor = -1;
-            menorValor = 241;
-
-            System.out.println("=== CONTROL DE ASISTENCIA LABORAL ===");
+            sumaGeneral=0;
+            totalIntentos=0;
+            validos=0;
+            rechazados=0;
+            mayorValor=-1;
+            menorValor=241;
+            System.out.println("CONTROL DE ASISTENCIA LABORAL");
             System.out.print("Ingrese la cantidad de trabajadores a procesar: ");
             cantTrabajadores = scanner.nextInt();
-
             while (cantTrabajadores <= 0) {
                 System.out.print("Error: la cantidad de trabajadores debe ser mayor que 0. Intente nuevamente: ");
                 cantTrabajadores = scanner.nextInt();
             }
-
+            //bucle para procesar cada trabajador
             for (i = 1; i <= cantTrabajadores; i += 1) {
                 sumaParcial = 0;
                 System.out.println();
-                System.out.println("--- Trabajador " + i + " (Grupo de " + tamGrupo + " registros) ---");
-
+                System.out.println("Trabajador"+i+"(Grupo de"+tamGrupo+"registros)");
                 for (j = 1; j <= tamGrupo; j += 1) {
-                    System.out.print("Trabajador " + i + " - Registro " + j + " (0 a 240 horas): ");
+                    System.out.print("Trabajador"+i+"-Registro "+j+"(0 a 240 horas):");
                     horasTrabajadas = scanner.nextDouble();
                     totalIntentos = totalIntentos + 1;
 
@@ -48,19 +44,18 @@ public class AsistenciaLaboral {
                         horasTrabajadas = scanner.nextDouble();
                         totalIntentos = totalIntentos + 1;
                     }
-
                     validos = validos + 1;
-                    sumaParcial = sumaParcial + horasTrabajadas;
-                    sumaGeneral = sumaGeneral + horasTrabajadas;
-
-                    if (horasTrabajadas == 240) {
-                        System.out.println("  -> Tope maximo de horas registrado (240)!");
+                    sumaParcial=sumaParcial+horasTrabajadas;
+                    sumaGeneral=sumaGeneral+horasTrabajadas;
+                    //Clasificacion de la asistencia laboral
+                    if (horasTrabajadas==240) {
+                        System.out.println("-Tope maximo de horas registrado (240)!");
                     }
 
                     if (horasTrabajadas >= 160) {
-                        observacionAsistencia = "Cumple carga laboral base";
+                        observacionAsistencia="Cumple carga laboral base";
                     } else {
-                        observacionAsistencia = "Por debajo de la carga laboral base";
+                        observacionAsistencia="Por debajo de la carga laboral base";
                     }
 
                     if (horasTrabajadas >= 200) {
@@ -77,28 +72,30 @@ public class AsistenciaLaboral {
                         }
                     }
 
+                    //Clasificacion de la asistencia laboral
                     switch (rangoCategoria) {
                         case 1:
                             categoriaAsistencia = "Sobrecarga";
                             if (horasTrabajadas >= 220) {
-                                categoriaAsistencia = "Sobrecarga Alta";
+                                categoriaAsistencia="Sobrecarga Alta";
                             } else {
-                                categoriaAsistencia = "Sobrecarga Moderada";
+                                categoriaAsistencia="Sobrecarga Moderada";
                             }
                             break;
                         case 2:
-                            categoriaAsistencia = "Completa";
+                            categoriaAsistencia="Completa";
                             break;
                         case 3:
-                            categoriaAsistencia = "Parcial";
+                            categoriaAsistencia="Parcial";
                             break;
                         case 4:
-                            categoriaAsistencia = "Baja";
+                            categoriaAsistencia="Baja";
                             break;
                         default:
-                            categoriaAsistencia = "";
+                            categoriaAsistencia="";
                             break;
                     }
+
 
                     if (horasTrabajadas > mayorValor) {
                         mayorValor = horasTrabajadas;
@@ -128,9 +125,11 @@ public class AsistenciaLaboral {
                         clasificacionFinal = "Asistencia Completa Satisfactoria";
                     } else {
                         if (promGeneral >= 80) {
-                            clasificacionFinal = "Asistencia Parcial en Seguimiento";
+                            clasificacionFinal="Asistencia Parcial en Seguimiento";
                         } else {
-                            clasificacionFinal = "Asistencia Critica Baja";
+
+
+                            clasificacionFinal="Asistencia Critica Baja";
                         }
                     }
                 }
@@ -141,22 +140,23 @@ public class AsistenciaLaboral {
                 clasificacionFinal = "Sin datos validos";
             }
 
-            System.out.println();
-            System.out.println("------------------------------------------");
-            System.out.println("           INFORME GENERAL FINAL          ");
-            System.out.println("------------------------------------------");
-            System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-            System.out.println("Cantidad de registros validos:        " + validos);
-            System.out.println("Cantidad de registros rechazados:      " + rechazados);
-            System.out.println("Promedio general:                     " + promGeneral);
-            System.out.println("Mayor valor registrado:               " + mayorValor);
-            System.out.println("Menor valor registrado:               " + menorValor);
-            System.out.println("Clasificacion final:                  " + clasificacionFinal);
-            System.out.println("==========================================");
+            //Informe final del proceso
+            System.out.println("INFORME GENERAL FINAL");
+            System.out.println("Total procesado (intentos/lecturas):"+totalIntentos);
+            System.out.println("Cantidad de registros validos:   "+validos);
+            System.out.println("Cantidad de registros rechazados:  "+rechazados);
+            System.out.println("Promedio general:      " + promGeneral);
+            System.out.println("Mayor valor registrado       "+mayorValor);
+            System.out.println("Menor valor registrado   "+menorValor);
+            System.out.println("Clasificacion final         "+clasificacionFinal);
+            // Solicitar al usuario si desea procesar otro lote de asistencia
             System.out.print("¿Desea procesar otro lote de asistencia? (S/N): ");
             repetirProceso = scanner.next().toUpperCase();
-        } while (!repetirProceso.equals("S"));
+        } while (!repetirProceso.equals("N"));
+
+
 
         scanner.close();
     }
+    
 }

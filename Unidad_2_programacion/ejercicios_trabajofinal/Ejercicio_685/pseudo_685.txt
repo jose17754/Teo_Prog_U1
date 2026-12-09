@@ -197,41 +197,35 @@ Algoritmo SistemaAvanzadoAdministracionTorneosDeportivos
                 porcentajeEspeciales = 0;
             FinSi;
             tieneInforme = 1;
-            Escribir "";
-            Escribir "--------------------------------------------------";
             Escribir "              INFORME GENERAL FINAL               ";
-            Escribir "--------------------------------------------------";
-            Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
+            Escribir "Total procesado (intentos/lecturas):  "+totalIntentos;
             Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
-            Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
+            Escribir "Cantidad de registros rechazados:     "+rechazados+" ("+porcentajeRechazados+"%)";
             Escribir "Registros especiales (500 pts):       "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
             Escribir "Suma general acumulada:               "+sumaGeneral;
             Escribir "Promedio general:                     "+promGeneral;
             Escribir "Mayor valor registrado:               "+mayorValor;
             Escribir "Menor valor registrado:               "+menorValor;
-            Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
-            Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
+            Escribir "Grupo con mayor promedio:       Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
+            Escribir "Grupo con menor promedio:       Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
             Escribir "Clasificacion final:                  "+clasificacionFinal;
-            Escribir "==================================================";
         SiNo
             Si opcionMenu = "2" Entonces
                 Si tieneInforme = 1 Entonces
-                    Escribir "";
-                    Escribir "--------------------------------------------------";
-                    Escribir "           CONSULTA DE INFORME GENERAL            ";
-                    Escribir "--------------------------------------------------";
+
+                    Escribir "     CONSULTA DE INFORME GENERAL       ";
                     Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-                    Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
-                    Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
-                    Escribir "Registros especiales (500 pts):       "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
-                    Escribir "Suma general acumulada:               "+sumaGeneral;
-                    Escribir "Promedio general:                     "+promGeneral;
-                    Escribir "Mayor valor registrado:               "+mayorValor;
-                    Escribir "Menor valor registrado:               "+menorValor;
-                    Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
-                    Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
-                    Escribir "Clasificacion final:                  "+clasificacionFinal;
-                    Escribir "==================================================";
+                    Escribir "Cantidad de registros validos:       "+validos+" ("+porcentajeValidos+"%)";
+                    Escribir "Cantidad de registros rechazados:    "+rechazados+" ("+porcentajeRechazados+"%)";
+                    Escribir "Registros especiales (500 pts):      "+especialesGeneral+" ("+porcentajeEspeciales+"% de validos)";
+                    Escribir "Suma general acumulada:              "+sumaGeneral;
+                    Escribir "Promedio general:                    "+promGeneral;
+                    Escribir "Mayor valor registrado:              "+mayorValor;
+                    Escribir "Menor valor registrado:              "+menorValor;
+                    Escribir "Grupo con mayor promedio:      Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
+                    Escribir "Grupo con menor promedio:      Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
+                    Escribir "Clasificacion final:                 "+clasificacionFinal;
+
                 SiNo
                     Escribir "Aun no existe un informe procesado. Seleccione la opcion 1 primero.";
                 FinSi;

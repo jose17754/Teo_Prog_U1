@@ -15,7 +15,7 @@ Algoritmo ControlVentasComerciales
         repetidosGeneral = 0;
         mayorValor = -1;
         menorValor = 5001;
-        Escribir "=== CONTROL DE VENTAS COMERCIALES ===";
+        Escribir "CONTROL DE VENTAS COMERCIALES";
         Escribir "Ingrese la cantidad de vendedores a procesar: ";
         Leer cantVendedores;
         Mientras cantVendedores <= 0 Hacer
@@ -27,7 +27,7 @@ Algoritmo ControlVentasComerciales
             repetidosParcial = 0;
             tieneAnterior = 0;
             Escribir "";
-            Escribir "--- Vendedor "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Escribir "Vendedor "+i+" (Grupo de "+tamGrupo+" registros)";
             Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
                 Escribir "Vendedor "+i+" - Registro "+j+" (100 a 5000 dolares): ";
                 Leer totalVendido;
@@ -45,13 +45,13 @@ Algoritmo ControlVentasComerciales
                     Si totalVendido = valorAnterior Entonces
                         repetidosParcial = repetidosParcial + 1;
                         repetidosGeneral = repetidosGeneral + 1;
-                        Escribir "  -> Valor repetido respecto al registro anterior ("+totalVendido+").";
+                        Escribir "Valor repetido respecto al registro anterior ("+totalVendido+")";
                     FinSi;
                 FinSi;
                 valorAnterior = totalVendido;
                 tieneAnterior = 1;
                 Si totalVendido = 5000 Entonces
-                    Escribir "  -> ¡Venta maxima alcanzada (5000)!";
+                    Escribir "¡Venta maxima alcanzada (5000)!";
                 FinSi;
                 Si totalVendido >= 1000 Entonces
                     observacionVenta = "Supera la meta de venta base";
@@ -122,21 +122,17 @@ Algoritmo ControlVentasComerciales
             menorValor = 0;
             clasificacionFinal = "Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
         Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
-        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-        Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
-        Escribir "Valores repetidos detectados:         "+repetidosGeneral;
-        Escribir "Promedio general:                     "+promGeneral;
-        Escribir "Mayor valor registrado:               "+mayorValor;
-        Escribir "Menor valor registrado:               "+menorValor;
-        Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
+        Escribir "Total procesado (intentos)"+totalIntentos;
+        Escribir "Cantidad de registros validos"+validos;
+        Escribir "Cantidad de registros rechazados"+rechazados;
+        Escribir "Valores repetidos detectados"+repetidosGeneral;
+        Escribir "Promedio general"+promGeneral;
+        Escribir "Mayor valor registrado"+mayorValor;
+        Escribir "Menor valor registrado"+menorValor;
+        Escribir "Clasificacion final"+clasificacionFinal;
         Escribir "¿Desea procesar otro lote de ventas? (S/N): ";
         Leer repetirProceso;
         repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+    Hasta Que repetirProceso != "N";
 FinAlgoritmo;

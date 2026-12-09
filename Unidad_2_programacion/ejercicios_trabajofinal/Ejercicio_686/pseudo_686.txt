@@ -29,7 +29,7 @@ Algoritmo SistemaAvanzadoReservacionesHoteleras
     clasificacionFinal = "Sin ejecucion registrada";
     Repetir
         Escribir "";
-        Escribir "=== SISTEMA AVANZADO DE RESERVACIONES HOTELERAS ===";
+        Escribir "SISTEMA AVANZADO DE RESERVACIONES HOTELERAS";
         Escribir "1. Ejecutar procesamiento de grupos y registros";
         Escribir "2. Consultar ultimo informe general";
         Escribir "3. Salir del sistema";
@@ -80,7 +80,7 @@ Algoritmo SistemaAvanzadoReservacionesHoteleras
                     Si noches = 30 Entonces
                         especialesGrupo = especialesGrupo + 1;
                         especialesGeneral = especialesGeneral + 1;
-                        Escribir "  -> Registro especial: estadia mensual completa (30 noches)!";
+                        Escribir "Registro especial: estadia mensual completa (30 noches)";
                     FinSi;
                     Si noches >= 7 Entonces
                         observacionEstadia = "Estadia semanal o prolongada";
@@ -197,10 +197,7 @@ Algoritmo SistemaAvanzadoReservacionesHoteleras
                 porcentajeEspeciales = 0;
             FinSi;
             tieneInforme = 1;
-            Escribir "";
-            Escribir "--------------------------------------------------";
             Escribir "              INFORME GENERAL FINAL               ";
-            Escribir "--------------------------------------------------";
             Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
             Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
             Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
@@ -212,14 +209,10 @@ Algoritmo SistemaAvanzadoReservacionesHoteleras
             Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
             Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
             Escribir "Clasificacion final:                  "+clasificacionFinal;
-            Escribir "==================================================";
         SiNo
             Si opcionMenu = "2" Entonces
                 Si tieneInforme = 1 Entonces
-                    Escribir "";
-                    Escribir "--------------------------------------------------";
                     Escribir "           CONSULTA DE INFORME GENERAL            ";
-                    Escribir "--------------------------------------------------";
                     Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
                     Escribir "Cantidad de registros validos:        "+validos+" ("+porcentajeValidos+"%)";
                     Escribir "Cantidad de registros rechazados:      "+rechazados+" ("+porcentajeRechazados+"%)";
@@ -231,7 +224,6 @@ Algoritmo SistemaAvanzadoReservacionesHoteleras
                     Escribir "Grupo con mayor promedio:             Grupo "+grupoMejorProm+" ("+mejorPromedioGrupo+")";
                     Escribir "Grupo con menor promedio:             Grupo "+grupoPeorProm+" ("+peorPromedioGrupo+")";
                     Escribir "Clasificacion final:                  "+clasificacionFinal;
-                    Escribir "==================================================";
                 SiNo
                     Escribir "Aun no existe un informe procesado. Seleccione la opcion 1 primero.";
                 FinSi;

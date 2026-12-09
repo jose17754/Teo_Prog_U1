@@ -15,7 +15,7 @@ Algoritmo SistemaBancario
         repetidosGeneral = 0;
         mayorValor = -1;
         menorValor = 10001;
-        Escribir "=== SISTEMA BANCARIO ===";
+        Escribir "SISTEMA BANCARIO";
         Escribir "Ingrese la cantidad de clientes a procesar: ";
         Leer cantClientes;
         Mientras cantClientes <= 0 Hacer
@@ -27,7 +27,7 @@ Algoritmo SistemaBancario
             repetidosParcial = 0;
             tieneAnterior = 0;
             Escribir "";
-            Escribir "--- Cliente "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Escribir "Cliente "+i+" (Grupo de "+tamGrupo+" registros)";
             Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
                 Escribir "Cliente "+i+" - Registro "+j+" (0 a 10000 dolares): ";
                 Leer saldo;
@@ -51,7 +51,7 @@ Algoritmo SistemaBancario
                 valorAnterior = saldo;
                 tieneAnterior = 1;
                 Si saldo = 10000 Entonces
-                    Escribir "  -> ¡Saldo maximo alcanzado (10000 dolares)!";
+                    Escribir "¡Saldo maximo alcanzado (10000 dolares)!";
                 FinSi;
                 Si saldo >= 1000 Entonces
                     observacionSaldo = "Saldo solvente sobre umbral base";
@@ -122,21 +122,18 @@ Algoritmo SistemaBancario
             menorValor = 0;
             clasificacionFinal = "Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
-        Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
-        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-        Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
-        Escribir "Valores repetidos detectados:         "+repetidosGeneral;
-        Escribir "Promedio general:                     "+promGeneral;
-        Escribir "Mayor valor registrado:               "+mayorValor;
-        Escribir "Menor valor registrado:               "+menorValor;
-        Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
+
+        Escribir "INFORME GENERAL FINAL";
+        Escribir "Total procesado (intentos/lecturas)"+totalIntentos;
+        Escribir "Cantidad de registros validos"+validos;
+        Escribir "Cantidad de registros rechazados   "+rechazados;
+        Escribir "Valores repetidos detectados      "+repetidosGeneral;
+        Escribir "Promedio general          "+promGeneral;
+        Escribir "Mayor valor registrado "+mayorValor;
+        Escribir "Menor valor registrado         "+menorValor;
+        Escribir "Clasificacion final                  "+clasificacionFinal;
         Escribir "¿Desea procesar otro lote de transacciones? (S/N): ";
         Leer repetirProceso;
         repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+    Hasta Que repetirProceso != "N";
 FinAlgoritmo;

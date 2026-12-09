@@ -1,11 +1,10 @@
 package Ejercicio_686;
 import java.util.Scanner;
-
 public class E686 {
-
+    //Se definen las variables y se inicializan los contadores y acumuladores
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        // Variables de control y acumuladores
         String opcionMenu;
         int cantGrupos, g, r, tamGrupo;
         double noches, sumaGrupo, promGrupo;
@@ -16,7 +15,7 @@ public class E686 {
         double porcentajeValidos, porcentajeRechazados, porcentajeEspeciales;
         int rangoCategoria;
         String categoriaEstadia, observacionEstadia, clasificacionFinal;
-
+        // Inicializacion de variables
         tamGrupo = 30;
         tieneInforme = 0;
         sumaGeneral = 0;
@@ -35,7 +34,7 @@ public class E686 {
         porcentajeRechazados = 0;
         porcentajeEspeciales = 0;
         clasificacionFinal = "Sin ejecucion registrada";
-
+//inicio del bucle principal del menu
         do {
             System.out.println();
             System.out.println("=== SISTEMA AVANZADO DE RESERVACIONES HOTELERAS ===");
@@ -118,7 +117,7 @@ public class E686 {
                                 }
                             }
                         }
-
+// Determinacion de la categoria de estadia segun el rango y cantidad de noches mediate un switch case
                         switch (rangoCategoria) {
                             case 1:
                                 if (g <= 2) {
@@ -182,7 +181,7 @@ public class E686 {
 
                     System.out.println(">> Suma parcial grupo " + g + ": " + sumaGrupo + " | Promedio parcial: " + promGrupo + " | Especiales grupo: " + especialesGrupo);
                 }
-
+                // Calculo de promedios y clasificacion final del informe general
                 if (validos > 0) {
                     promGeneral = sumaGeneral / validos;
                     if (mayorValor < 0) {
@@ -234,8 +233,7 @@ public class E686 {
                 }
 
                 tieneInforme = 1;
-
-                System.out.println();
+                // Presentacion del informe general final
                 System.out.println("--------------------------------------------------");
                 System.out.println("              INFORME GENERAL FINAL               ");
                 System.out.println("--------------------------------------------------");
@@ -252,9 +250,9 @@ public class E686 {
                 System.out.println("Clasificacion final:                  " + clasificacionFinal);
                 System.out.println("==================================================");
             } else {
+                // Presentacion del informe general final si ya se ha procesado un informe previamente
                 if (opcionMenu.equals("2")) {
                     if (tieneInforme == 1) {
-                        System.out.println();
                         System.out.println("--------------------------------------------------");
                         System.out.println("           CONSULTA DE INFORME GENERAL            ");
                         System.out.println("--------------------------------------------------");
@@ -277,6 +275,7 @@ public class E686 {
                     System.out.println("Finalizando el sistema de manera controlada...");
                 }
             }
+            // Fin del bucle principal del menu
         } while (!opcionMenu.equals("3"));
 
         scanner.close();

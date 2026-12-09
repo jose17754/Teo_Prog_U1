@@ -2,10 +2,10 @@ package Ejercicio_242;
 import java.util.Scanner;
 
 public class E242 {
-
+    //Definicion de fucion main
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        //Definicion de variables
         String repetirProceso;
         int cantVendedores, i, j, tamGrupo;
         double totalVendido, sumaParcial, promParcial;
@@ -16,7 +16,7 @@ public class E242 {
 
         tamGrupo = 40;
         valorAnterior = 0;
-
+        //Inicio del bucle principal para repetir el proceso dowhile
         do {
             sumaGeneral = 0;
             totalIntentos = 0;
@@ -25,28 +25,28 @@ public class E242 {
             repetidosGeneral = 0;
             mayorValor = -1;
             menorValor = 5001;
-
-            System.out.println("=== CONTROL DE VENTAS COMERCIALES ===");
-            System.out.print("Ingrese la cantidad de vendedores a procesar: ");
+            //Mensaje de bienvenida y solicitud de cantidad de vendedores
+            System.out.println("CONTROL DE VENTAS COMERCIALES");
+            System.out.print("Ingrese la cantidad de vendedores a procesar");
             cantVendedores = scanner.nextInt();
 
             while (cantVendedores <= 0) {
                 System.out.print("Error: la cantidad de vendedores debe ser mayor que 0. Intente nuevamente: ");
                 cantVendedores = scanner.nextInt();
             }
-
+            //Inicio del bucle para procesar cada vendedor
             for (i = 1; i <= cantVendedores; i += 1) {
                 sumaParcial = 0;
                 repetidosParcial = 0;
                 tieneAnterior = 0;
                 System.out.println();
-                System.out.println("--- Vendedor " + i + " (Grupo de " + tamGrupo + " registros) ---");
+                System.out.println("Vendedor " + i + " (Grupo de " + tamGrupo + " registros)");
 
                 for (j = 1; j <= tamGrupo; j += 1) {
                     System.out.print("Vendedor " + i + " - Registro " + j + " (100 a 5000 dolares): ");
                     totalVendido = scanner.nextDouble();
                     totalIntentos = totalIntentos + 1;
-
+                    //Validacion de rango de valores ingresados
                     while ((totalVendido < 100) || (totalVendido > 5000)) {
                         rechazados = rechazados + 1;
                         System.out.print("Registro invalido. Debe estar entre 100 y 5000 dolares. Ingrese nuevamente: ");
@@ -92,7 +92,7 @@ public class E242 {
                             }
                         }
                     }
-
+                    //Uso de switch para determinar la categoria de venta
                     switch (rangoCategoria) {
                         case 1:
                             categoriaVenta = "Sobresaliente";
@@ -130,7 +130,7 @@ public class E242 {
                 promParcial = sumaParcial / tamGrupo;
                 System.out.println(">> Promedio parcial del vendedor " + i + ": " + promParcial + " | Valores repetidos consecutivos: " + repetidosParcial);
             }
-
+            //Calculo del promedio general y clasificacion final
             if (validos > 0) {
                 promGeneral = sumaGeneral / validos;
                 if (promGeneral >= 3500) {
@@ -157,22 +157,20 @@ public class E242 {
                 clasificacionFinal = "Sin datos validos";
             }
 
-            System.out.println();
-            System.out.println("------------------------------------------");
-            System.out.println("           INFORME GENERAL FINAL          ");
-            System.out.println("------------------------------------------");
-            System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-            System.out.println("Cantidad de registros validos:        " + validos);
-            System.out.println("Cantidad de registros rechazados:      " + rechazados);
-            System.out.println("Valores repetidos detectados:         " + repetidosGeneral);
-            System.out.println("Promedio general:                     " + promGeneral);
-            System.out.println("Mayor valor registrado:               " + mayorValor);
-            System.out.println("Menor valor registrado:               " + menorValor);
-            System.out.println("Clasificacion final:                  " + clasificacionFinal);
-            System.out.println("==========================================");
+            //Impresion del informe final
+            System.out.println("INFORME GENERAL FINAL");
+            System.out.println("Total procesado (intentos/lecturas)"+totalIntentos);
+            System.out.println("Cantidad de registros validos"+validos);
+            System.out.println("Cantidad de registros rechazados"+rechazados);
+            System.out.println("Valores repetidos detectados"+repetidosGeneral);
+            System.out.println("Promedio general"+promGeneral);
+            System.out.println("Mayor valor registrado"+mayorValor);
+            System.out.println("Menor valor registrado"+menorValor);
+            System.out.println("Clasificacion final"+clasificacionFinal);
+            //Solicitud de repeticion del proceso
             System.out.print("¿Desea procesar otro lote de ventas? (S/N): ");
             repetirProceso = scanner.next().toUpperCase();
-        } while (!repetirProceso.equals("S"));
+        } while (!repetirProceso.equals("N"));
 
         scanner.close();
     }

@@ -6,16 +6,16 @@ Algoritmo ControlAsistenciaLaboral
     Definir totalIntentos, validos, rechazados Como Entero;
     Definir rangoCategoria Como Entero;
     Definir categoriaAsistencia, observacionAsistencia, clasificacionFinal Como Cadena;
-    tamGrupo = 30;
+    tamGrupo=30;
     Repetir
-        sumaGeneral = 0;
-        totalIntentos = 0;
-        validos = 0;
-        rechazados = 0;
-        mayorValor = -1;
-        menorValor = 241;
-        Escribir "=== CONTROL DE ASISTENCIA LABORAL ===";
-        Escribir "Ingrese la cantidad de trabajadores a procesar: ";
+        sumaGeneral=0;
+        totalIntentos=0;
+        validos=0;
+        rechazados=0;
+        mayorValor=-1;
+        menorValor=241;
+        Escribir "CONTROL DE ASISTENCIA LABORAL";
+        Escribir "Ingrese la cantidad de trabajadores a procesar:";
         Leer cantTrabajadores;
         Mientras cantTrabajadores <= 0 Hacer
             Escribir "Error: la cantidad de trabajadores debe ser mayor que 0. Intente nuevamente: ";
@@ -80,7 +80,7 @@ Algoritmo ControlAsistenciaLaboral
                 Si horasTrabajadas < menorValor Entonces
                     menorValor = horasTrabajadas;
                 FinSi;
-                Escribir "  Clasificacion: "+categoriaAsistencia+" | "+observacionAsistencia;
+                Escribir "Clasificacion:"+categoriaAsistencia+"|"+observacionAsistencia;
             FinPara;
             promParcial = sumaParcial / tamGrupo;
             Escribir ">> Promedio parcial del trabajador "+i+": "+promParcial;
@@ -110,20 +110,16 @@ Algoritmo ControlAsistenciaLaboral
             menorValor = 0;
             clasificacionFinal = "Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
-        Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
-        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-        Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
-        Escribir "Promedio general:                     "+promGeneral;
-        Escribir "Mayor valor registrado:               "+mayorValor;
-        Escribir "Menor valor registrado:               "+menorValor;
-        Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
+        Escribir "INFORME GENERAL FINAL";
+        Escribir "Total procesado (intentos/lecturas):"+totalIntentos;
+        Escribir "Cantidad de registros validos:   "+validos;
+        Escribir "Cantidad de registros rechazados:     "+rechazados;
+        Escribir "Promedio general:     "+promGeneral;
+        Escribir "Mayor valor registrado:     "+mayorValor;
+        Escribir "Menor valor registrado:       "+menorValor;
+        Escribir "Clasificacion final:  "+clasificacionFinal;
         Escribir "¿Desea procesar otro lote de asistencia? (S/N): ";
         Leer repetirProceso;
         repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+    Hasta Que repetirProceso = "N";
 FinAlgoritmo;

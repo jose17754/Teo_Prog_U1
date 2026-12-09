@@ -1,11 +1,11 @@
 package Ejercicio_244;
 import java.util.Scanner;
-
 public class E244 {
-
+//Se define la clase pricipal
     public static void main(String[] args) {
+        //se defiene el metodo principal
         Scanner scanner = new Scanner(System.in);
-
+        //se define las variables
         String repetirProceso;
         int cantClientes, i, j, tamGrupo;
         double saldo, sumaParcial, promParcial;
@@ -16,8 +16,9 @@ public class E244 {
 
         tamGrupo = 40;
         valorAnterior = 0;
-
+        //bucle dowhile para repetir el proceso de ingreso de datos y calculos
         do {
+            //se inicializan las variables para cada accion del bucle
             sumaGeneral = 0;
             totalIntentos = 0;
             validos = 0;
@@ -25,10 +26,11 @@ public class E244 {
             repetidosGeneral = 0;
             mayorValor = -1;
             menorValor = 10001;
-
-            System.out.println("=== SISTEMA BANCARIO ===");
+            //se iica el sistema
+            System.out.println("SISTEMA BANCARIO");
             System.out.print("Ingrese la cantidad de clientes a procesar: ");
             cantClientes = scanner.nextInt();
+
 
             while (cantClientes <= 0) {
                 System.out.print("Error: la cantidad de clientes debe ser mayor que 0. Intente nuevamente: ");
@@ -40,7 +42,7 @@ public class E244 {
                 repetidosParcial = 0;
                 tieneAnterior = 0;
                 System.out.println();
-                System.out.println("--- Cliente " + i + " (Grupo de " + tamGrupo + " registros) ---");
+                System.out.println("Cliente " + i + " (Grupo de " + tamGrupo + " registros)");
 
                 for (j = 1; j <= tamGrupo; j += 1) {
                     System.out.print("Cliente " + i + " - Registro " + j + " (0 a 10000 dolares): ");
@@ -57,7 +59,7 @@ public class E244 {
                     validos = validos + 1;
                     sumaParcial = sumaParcial + saldo;
                     sumaGeneral = sumaGeneral + saldo;
-
+                    //se verifica si el valor ingresado es igual al anterior para contar los repetidos
                     if (tieneAnterior == 1) {
                         if (saldo == valorAnterior) {
                             repetidosParcial = repetidosParcial + 1;
@@ -68,7 +70,7 @@ public class E244 {
 
                     valorAnterior = saldo;
                     tieneAnterior = 1;
-
+                    //se verifica si el saldo es igual al maximo permitido
                     if (saldo == 10000) {
                         System.out.println("  -> ¡Saldo maximo alcanzado (10000 dolares)!");
                     }
@@ -92,7 +94,7 @@ public class E244 {
                             }
                         }
                     }
-
+                    //uso de swicht para determinar la categoria del saldo
                     switch (rangoCategoria) {
                         case 1:
                             categoriaSaldo = "Banca Preferencial";
@@ -157,10 +159,10 @@ public class E244 {
                 clasificacionFinal = "Sin datos validos";
             }
 
-            System.out.println();
-            System.out.println("------------------------------------------");
+
+            // se imprime el informe final con los resultados del procesamiento de los clientes
+            System.out.println("..........................................");
             System.out.println("           INFORME GENERAL FINAL          ");
-            System.out.println("------------------------------------------");
             System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
             System.out.println("Cantidad de registros validos:        " + validos);
             System.out.println("Cantidad de registros rechazados:      " + rechazados);
@@ -169,10 +171,10 @@ public class E244 {
             System.out.println("Mayor valor registrado:               " + mayorValor);
             System.out.println("Menor valor registrado:               " + menorValor);
             System.out.println("Clasificacion final:                  " + clasificacionFinal);
-            System.out.println("==========================================");
+            System.out.println("..........................................");
             System.out.print("¿Desea procesar otro lote de transacciones? (S/N): ");
             repetirProceso = scanner.next().toUpperCase();
-        } while (!repetirProceso.equals("S"));
+        } while (!repetirProceso.equals("N"));
 
         scanner.close();
     }

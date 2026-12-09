@@ -15,7 +15,7 @@ Algoritmo AdministracionInventario
         repetidosGeneral = 0;
         mayorValor = -1;
         menorValor = 1001;
-        Escribir "=== ADMINISTRACION DE INVENTARIO ===";
+        Escribir "ADMINISTRACION DE INVENTARIO";
         Escribir "Ingrese la cantidad de productos a procesar: ";
         Leer cantProductos;
         Mientras cantProductos <= 0 Hacer
@@ -27,7 +27,7 @@ Algoritmo AdministracionInventario
             repetidosParcial = 0;
             tieneAnterior = 0;
             Escribir "";
-            Escribir "--- Producto "+i+" (Grupo de "+tamGrupo+" registros) ---";
+            Escribir "Producto "+i+" (Grupo de "+tamGrupo+" registros)";
             Para j = 1 Hasta tamGrupo Con Paso 1 Hacer
                 Escribir "Producto "+i+" - Registro "+j+" (0 a 1000 unidades): ";
                 Leer stockUnidades;
@@ -45,13 +45,13 @@ Algoritmo AdministracionInventario
                     Si stockUnidades = valorAnterior Entonces
                         repetidosParcial = repetidosParcial + 1;
                         repetidosGeneral = repetidosGeneral + 1;
-                        Escribir "  -> Valor repetido respecto al registro anterior ("+stockUnidades+").";
+                        Escribir "Valor repetido respecto al registro anterior ("+stockUnidades+").";
                     FinSi;
                 FinSi;
                 valorAnterior = stockUnidades;
                 tieneAnterior = 1;
                 Si stockUnidades = 1000 Entonces
-                    Escribir "  -> ¡Stock maximo alcanzado (1000 unidades)!";
+                    Escribir "¡Stock maximo alcanzado (1000 unidades)!";
                 FinSi;
                 Si stockUnidades >= 200 Entonces
                     observacionStock = "Stock suficiente sobre nivel de seguridad";
@@ -122,21 +122,20 @@ Algoritmo AdministracionInventario
             menorValor = 0;
             clasificacionFinal = "Sin datos validos";
         FinSi;
-        Escribir "";
-        Escribir "------------------------------------------";
-        Escribir "           INFORME GENERAL FINAL          ";
-        Escribir "------------------------------------------";
-        Escribir "Total procesado (intentos/lecturas): "+totalIntentos;
-        Escribir "Cantidad de registros validos:        "+validos;
-        Escribir "Cantidad de registros rechazados:      "+rechazados;
-        Escribir "Valores repetidos detectados:         "+repetidosGeneral;
-        Escribir "Promedio general:                     "+promGeneral;
-        Escribir "Mayor valor registrado:               "+mayorValor;
-        Escribir "Menor valor registrado:               "+menorValor;
-        Escribir "Clasificacion final:                  "+clasificacionFinal;
-        Escribir "==========================================";
-        Escribir "¿Desea procesar otro lote de inventario? (S/N): ";
+        
+
+
+        Escribir "        INFORME GENERAL FINAL      ";
+        Escribir "Total procesado (intentos)"+totalIntentos;
+        Escribir "Cantidad de registros validos      "+validos;
+        Escribir "Cantidad de registros rechazados   "+rechazados;
+        Escribir "Valores repetidos detectados       "+repetidosGeneral;
+        Escribir "Promedio general                   "+promGeneral;
+        Escribir "Mayor valor registrado             "+mayorValor;
+        Escribir "Menor valor registrado             "+menorValor;
+        Escribir "Clasificacion final                "+clasificacionFinal;
+        Escribir "¿Desea procesar otro lote de inventario? (S/N)";
         Leer repetirProceso;
         repetirProceso = Mayusculas(repetirProceso);
-    Hasta Que repetirProceso != "S";
+    Hasta Que repetirProceso != "N";
 FinAlgoritmo;

@@ -1,11 +1,10 @@
 package Ejercicio_687;
 import java.util.Scanner;
-
 public class E687 {
-
+    //se define la clase principal que contiene el método main
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
+        //se declaran las variables necesarias para el procesamiento de los grupos y registros
         String opcionMenu;
         int cantGrupos, g, r, tamGrupo;
         double horasTrabajadas, sumaGrupo, promGrupo;
@@ -16,7 +15,7 @@ public class E687 {
         double porcentajeValidos, porcentajeRechazados, porcentajeEspeciales;
         int rangoCategoria;
         String categoriaAsistencia, observacionAsistencia, clasificacionFinal;
-
+        //se inicializan las variables con valores predeterminados
         tamGrupo = 30;
         tieneInforme = 0;
         sumaGeneral = 0;
@@ -35,21 +34,21 @@ public class E687 {
         porcentajeRechazados = 0;
         porcentajeEspeciales = 0;
         clasificacionFinal = "Sin ejecucion registrada";
-
+        //se inicia un bucle do-while para mostrar el menú y procesar las opciones seleccionadas por el usuario
         do {
             System.out.println();
-            System.out.println("=== SISTEMA AVANZADO DE CONTROL DE ASISTENCIA ===");
+            System.out.println("=SISTEMA AVANZADO DE CONTROL DE ASISTENCIA=");
             System.out.println("1. Ejecutar procesamiento de grupos y registros");
             System.out.println("2. Consultar ultimo informe general");
             System.out.println("3. Salir del sistema");
             System.out.print("Seleccione una opcion (1-3): ");
             opcionMenu = scanner.next().toUpperCase();
-
+            //se valida que la opción ingresada sea válida (1, 2 o 3)
             while ((!opcionMenu.equals("1")) && (!opcionMenu.equals("2")) && (!opcionMenu.equals("3"))) {
                 System.out.print("Opcion invalida. Seleccione 1, 2 o 3: ");
                 opcionMenu = scanner.next().toUpperCase();
             }
-
+            //se procesan las opciones seleccionadas por el usuario
             if (opcionMenu.equals("1")) {
                 sumaGeneral = 0;
                 totalIntentos = 0;
@@ -118,7 +117,7 @@ public class E687 {
                                 }
                             }
                         }
-
+                        //se determina la categoría de asistencia según el rango de horas trabajadas y el grupo mediate un switch-case
                         switch (rangoCategoria) {
                             case 1:
                                 if (g <= 2) {
@@ -182,7 +181,7 @@ public class E687 {
 
                     System.out.println(">> Suma parcial grupo " + g + ": " + sumaGrupo + " | Promedio parcial: " + promGrupo + " | Especiales grupo: " + especialesGrupo);
                 }
-
+                //se calcula el promedio general y se determina la clasificación final según los criterios establecidos
                 if (validos > 0) {
                     promGeneral = sumaGeneral / validos;
                     if (mayorValor < 0) {
@@ -233,43 +232,39 @@ public class E687 {
                     porcentajeEspeciales = 0;
                 }
 
-                tieneInforme = 1;
-
-                System.out.println();
+                tieneInforme=1;
+                //se muestra el informe general final con los resultados del procesamiento de los grupos y registros
                 System.out.println("--------------------------------------------------");
                 System.out.println("              INFORME GENERAL FINAL               ");
                 System.out.println("--------------------------------------------------");
                 System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-                System.out.println("Cantidad de registros validos:        " + validos + " (" + porcentajeValidos + "%)");
-                System.out.println("Cantidad de registros rechazados:      " + rechazados + " (" + porcentajeRechazados + "%)");
-                System.out.println("Registros especiales (240 hrs):       " + especialesGeneral + " (" + porcentajeEspeciales + "% de validos)");
+                System.out.println("Cantidad de registros validos:       " + validos + " (" + porcentajeValidos + "%)");
+                System.out.println("Cantidad de registros rechazado     " + rechazados + " (" + porcentajeRechazados + "%)");
+                System.out.println("Registros especiales (240 hrs)       " + especialesGeneral + " (" + porcentajeEspeciales + "% de validos)");
                 System.out.println("Suma general acumulada:               " + sumaGeneral);
-                System.out.println("Promedio general:                     " + promGeneral);
-                System.out.println("Mayor valor registrado:               " + mayorValor);
-                System.out.println("Menor valor registrado:               " + menorValor);
-                System.out.println("Grupo con mayor promedio:             Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
-                System.out.println("Grupo con menor promedio:             Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
-                System.out.println("Clasificacion final:                  " + clasificacionFinal);
-                System.out.println("==================================================");
+                System.out.println("Promedio general:                   " + promGeneral);
+                System.out.println("Mayor valor registrado:              " + mayorValor);
+                System.out.println("Menor valor registrado:             " + menorValor);
+                System.out.println("Grupo con mayor promedio            Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
+                System.out.println("Grupo con menor promedio:           Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
+                System.out.println("Clasificacion final:               " + clasificacionFinal);
             } else {
                 if (opcionMenu.equals("2")) {
                     if (tieneInforme == 1) {
-                        System.out.println();
                         System.out.println("--------------------------------------------------");
                         System.out.println("           CONSULTA DE INFORME GENERAL            ");
                         System.out.println("--------------------------------------------------");
                         System.out.println("Total procesado (intentos/lecturas): " + totalIntentos);
-                        System.out.println("Cantidad de registros validos:        " + validos + " (" + porcentajeValidos + "%)");
-                        System.out.println("Cantidad de registros rechazados:      " + rechazados + " (" + porcentajeRechazados + "%)");
-                        System.out.println("Registros especiales (240 hrs):       " + especialesGeneral + " (" + porcentajeEspeciales + "% de validos)");
-                        System.out.println("Suma general acumulada:               " + sumaGeneral);
-                        System.out.println("Promedio general:                     " + promGeneral);
-                        System.out.println("Mayor valor registrado:               " + mayorValor);
-                        System.out.println("Menor valor registrado:               " + menorValor);
+                        System.out.println("Cantidad de registros validos:       " + validos + " (" + porcentajeValidos + "%)");
+                        System.out.println("Cantidad de registros rechazados:     " + rechazados + " (" + porcentajeRechazados + "%)");
+                        System.out.println("Registros especiales (240 hrs):      " + especialesGeneral + " (" + porcentajeEspeciales + "% de validos)");
+                        System.out.println("Suma general acumulada:             " + sumaGeneral);
+                        System.out.println("Promedio general:                    " + promGeneral);
+                        System.out.println("Mayor valor registrado:            " + mayorValor);
+                        System.out.println("Menor valor registrado:              " + menorValor);
                         System.out.println("Grupo con mayor promedio:             Grupo " + grupoMejorProm + " (" + mejorPromedioGrupo + ")");
                         System.out.println("Grupo con menor promedio:             Grupo " + grupoPeorProm + " (" + peorPromedioGrupo + ")");
                         System.out.println("Clasificacion final:                  " + clasificacionFinal);
-                        System.out.println("==================================================");
                     } else {
                         System.out.println("Aun no existe un informe procesado. Seleccione la opcion 1 primero.");
                     }
