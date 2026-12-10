@@ -7,7 +7,7 @@ public class E690 {
         Scanner scanner = new Scanner(System.in);
 
         String opcionMenu;
-        int cantGrupos, g, r, tamGrupo;
+        int cantGrupos, g, r, tamGrupo; 
         double entregasRealizadas, sumaGrupo, promGrupo;
         double sumaGeneral, promGeneral, mayorValor, menorValor;
         double mejorPromedioGrupo, peorPromedioGrupo;

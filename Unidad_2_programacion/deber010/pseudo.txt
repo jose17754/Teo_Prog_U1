@@ -1,0 +1,37 @@
+Inicio
+    Definir clientes, tipoProducto, cantidad Como Entero;
+    Definir precio, subtotal, total Como Real;
+    Definir nombre Como Cadena;
+    total = 0;
+    Escribir "Ingrese la cantidad de clientes:";
+    Leer clientes;
+    Para i = 1 Hasta clientes Hacer
+        Escribir "Ingrese el nombre del cliente:";
+        Leer nombre;
+        Repetir
+            Escribir "Seleccione el producto:"
+            Escribir "1. Café";
+            Escribir "2. Sándwich";
+            Escribir "3. Jugo natural";
+            Leer tipoProducto
+            Si tipoProducto < 1 O tipoProducto > 3 Entonces
+                Escribir "Error: producto no válido";
+            FinSi
+        Hasta Que tipoProducto >= 1 Y tipoProducto <= 3
+        Escribir "Ingrese la cantidad:";
+        Leer cantidad;
+        Segun tipoProducto Hacer:
+            1:
+                precio = 1.50;
+            2:
+                precio = 2.50;
+            3:
+                precio = 2.00;
+        FinSegun
+        subtotal = precio * cantidad;
+        total = total + subtotal;
+        Escribir "Cliente:"+nombre;
+        Escribir "Valor a pagar:"+subtotal;
+    FinPara
+    Escribir "Total recaudado:"+total;
+Fin
